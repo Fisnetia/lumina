@@ -1,0 +1,23 @@
+/* Play bar alignment: right (CTA on the right edge, stats beside it). */
+:root {
+    --lm-playbar-pos: right;
+}
+
+html ._27RcNu8aXKBpYkHcNNrt-X,
+html ._2OOzYVWIHaKXm6_7sscT9i {
+    justify-content: flex-end !important;
+}
+
+html ._1U7LKpx70kEsz3jJwAFOi- ._3Y87YQY56ZCOqhgcZFaDc5 > ._9EHg918wH6CQCQlD5PWOO:first-child {
+    flex-direction: row-reverse !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px clamp(12px, 1.6vw, 20px) !important;
+}
+
+html ._1U7LKpx70kEsz3jJwAFOi- .zjtAIAWI6HE0oCtJzw6Qt,
+html ._1U7LKpx70kEsz3jJwAFOi- ._1mDAVT4sTzFRwJtlKCw2Ws,
+html .DgVQapkBmhAW6oPY5rPZo {
+    justify-content: flex-end !important;
+}

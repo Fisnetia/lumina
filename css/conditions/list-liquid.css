@@ -1,0 +1,139 @@
+/* Liquid glass material: low blur, specular rim light, and edge refraction
+   through SVG displacement filters built by js/liquid-glass.js. Shared
+   floating geometry lives in css/library.css. */
+:root {
+    --lm-liquid: 1;
+    --lm-liquid-tone: blur(var(--lm-liquid-blur, 2px)) saturate(1.35) brightness(1.04);
+    /* a little darker for pills: covers behind the capsules are sharp and bright */
+    --lm-pill-tone: blur(var(--lm-liquid-blur, 2px)) saturate(1.35) brightness(0.94);
+}
+
+/* the Acrylic blur slider only applies to Acrylic */
+[data-condition="Acrylic blur"]:not([data-lm-hidden="0"]) {
+    display: none !important;
+}
+
+html ._3x1HklzyDs4TEjACrRO2tB {
+    background: color-mix(in srgb, var(--lm-t) var(--lm-liquid-alpha, 24%), transparent) !important;
+    backdrop-filter: var(--lm-liquid-tone);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.lm-liquid-ready ._3x1HklzyDs4TEjACrRO2tB {
+    backdrop-filter: url(#lm-liquid) var(--lm-liquid-tone);
+}
+
+/* When WebGL draws the liquid-glass refraction directly in the backdrop behind
+   the library panes (js/backdrop-gl.js), skip the slow SVG backdrop-filter here. */
+html.lm-gl-panes ._3x1HklzyDs4TEjACrRO2tB {
+    backdrop-filter: none !important;
+}
+
+/* Right library pane: kept free of backdrop-filter for performance; the rim
+   lives on ::after so scrolled covers and game heroes stay framed inside it. */
+html :is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j) {
+    background: color-mix(in srgb, var(--lm-t) var(--lm-liquid-alpha, 24%), transparent) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+html :is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j)::after {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Morphing menus (js/morph-nav.js) */
+html .lm-morph {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+html .lm-morph.lm-morph-inpage {
+    background: color-mix(in srgb, var(--lm-t) var(--lm-liquid-alpha, 24%), transparent);
+    backdrop-filter: var(--lm-liquid-tone);
+}
+
+html.lm-liquid-menu-ready .lm-morph.lm-morph-inpage {
+    backdrop-filter: url(#lm-liquid-menu) var(--lm-liquid-tone);
+}
+
+/* Floating bottom bar capsules and merged web bottom bar */
+html ._2foCkpRXhqq0UGVE50BWqj,
+html ._2EQ7ghgqIdjKv9jsQC0Zq9,
+html ._1TdaAqMFadi0UTqilrkelR {
+    background: color-mix(in srgb, var(--lm-t) var(--lm-liquid-alpha, 24%), transparent) !important;
+    backdrop-filter: var(--lm-pill-tone);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+html ._2foCkpRXhqq0UGVE50BWqj:hover,
+html ._2EQ7ghgqIdjKv9jsQC0Zq9:hover,
+html ._1TdaAqMFadi0UTqilrkelR:hover {
+    background: color-mix(in srgb, var(--lm-t) calc(var(--lm-liquid-alpha, 24%) + 14%), transparent) !important;
+}
+
+html.lm-liquid-add-ready ._2foCkpRXhqq0UGVE50BWqj {
+    backdrop-filter: url(#lm-liquid-add) var(--lm-pill-tone);
+}
+
+html.lm-liquid-dl-ready ._2EQ7ghgqIdjKv9jsQC0Zq9 {
+    backdrop-filter: url(#lm-liquid-dl) var(--lm-pill-tone);
+}
+
+html.lm-liquid-friends-ready ._1TdaAqMFadi0UTqilrkelR {
+    backdrop-filter: url(#lm-liquid-friends) var(--lm-pill-tone);
+}
+
+html ._3vCzSrrXZzZjVJFZNg9SGu::before {
+    background: color-mix(in srgb, var(--lm-t) calc(var(--lm-liquid-alpha, 24%) + 14%), transparent);
+    backdrop-filter: var(--lm-pill-tone);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Title bar capsules and URL bar */
+html ._39oUCO1OuizVPwcnnv88no > ._3s0lkohH8wU2do0K1il28Y,
+html ._3Z3ohQ8-1NKnCZkbS6fvy,
+html ._39oUCO1OuizVPwcnnv88no > ._1-9sir4j_KQiMqdkZjQN0u,
+html.MillenniumWindow_MainSteamWindow .title-bar-actions,
+html ._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K {
+    background: color-mix(in srgb, var(--lm-t) var(--lm-liquid-alpha, 24%), transparent) !important;
+    border-color: transparent !important;
+    backdrop-filter: var(--lm-pill-tone);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 6px 18px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.lm-liquid-menus-ready ._39oUCO1OuizVPwcnnv88no > ._3s0lkohH8wU2do0K1il28Y {
+    backdrop-filter: url(#lm-liquid-menus) var(--lm-pill-tone);
+}
+
+html.lm-liquid-nav-ready ._3Z3ohQ8-1NKnCZkbS6fvy {
+    backdrop-filter: url(#lm-liquid-nav) var(--lm-pill-tone);
+}
+
+html.lm-liquid-controls-ready ._39oUCO1OuizVPwcnnv88no > ._1-9sir4j_KQiMqdkZjQN0u {
+    backdrop-filter: url(#lm-liquid-controls) var(--lm-pill-tone);
+}
+
+html.lm-liquid-window-ready .title-bar-actions {
+    backdrop-filter: url(#lm-liquid-window) var(--lm-pill-tone);
+}
+
+html.lm-liquid-url-ready ._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K {
+    backdrop-filter: url(#lm-liquid-url) var(--lm-pill-tone);
+}

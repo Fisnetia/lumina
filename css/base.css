@@ -1,0 +1,1385 @@
+/* Lumina: tokens and styles shared by every Steam window.
+   Class placeholders in double braces are resolved by tools/build.py. */
+
+:root {
+    /* Inputs (accent, tint, sliders) are not declared here, so injection order
+       can't override the user's values; defaults are the var() fallbacks. */
+    --lm-a: var(--lm-accent, #7cc4ff);
+    --lm-t: var(--lm-tint, #121722);
+    --lm-r: var(--lm-radius, 10px);
+    --lm-r-sm: calc(var(--lm-r) * 0.6);   /* menu items, list rows */
+
+    /* strong panels (title bar, headers) sit 17% above the opacity slider */
+    --lm-panel: color-mix(in srgb, var(--lm-t) var(--lm-alpha, 38%), transparent);
+    --lm-panel-strong: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 17%), 100%), transparent);
+    --lm-panel-soft: rgba(255, 255, 255, 0.045);
+    --lm-hover: rgba(255, 255, 255, 0.07);
+    --lm-pressed: rgba(255, 255, 255, 0.11);
+    --lm-selected: color-mix(in srgb, var(--lm-a) 26%, transparent);
+    --lm-selected-hover: color-mix(in srgb, var(--lm-a) 34%, transparent);
+    --lm-border: rgba(255, 255, 255, 0.08);
+    --lm-border-strong: rgba(255, 255, 255, 0.14);
+    --lm-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --lm-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --lm-menu-bg: color-mix(in srgb, var(--lm-t) var(--lm-menu-alpha, 92%), transparent);
+    --lm-blur-px: var(--lm-wall-blur, 4px);
+    --lm-text: #e9edf3;
+    --lm-text-dim: rgba(233, 237, 243, 0.62);
+}
+
+/* ---- Scrollbars ---- */
+
+::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb,
+* ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    background-image: none !important;
+    border: 2px solid transparent !important;
+    border-radius: 8px !important;
+    background-clip: padding-box !important;
+}
+
+::-webkit-scrollbar-thumb:hover,
+* ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ---- Menus ---- */
+
+/* Popup menus live in their own transparent windows (html.ContextMenuPopup).
+   Only the .contextMenu box is painted; a desktop window can't be blurred,
+   so the fill is nearly opaque. */
+html._14wqdluDeDnnEcg3OSLEmd,
+html._14wqdluDeDnnEcg3OSLEmd body,
+._14wqdluDeDnnEcg3OSLEmd,
+._3pofGqV0buiKAfMPEs3_82,
+.Eq8Px4ixn5sAFSR6_9wWQ {
+    background: transparent !important;
+}
+
+/* The window is exactly the box's size: outline with an inset shadow, not a
+   border. Long menus scroll. */
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai) {
+    box-sizing: border-box;
+    background: var(--lm-menu-bg) !important;
+    border: none !important;
+    border-radius: var(--lm-r) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen), 0 2px 5px 1px rgba(0, 0, 0, 0.25) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Size popup menus to their content instead of Steam's wide inline min-width. */
+html._14wqdluDeDnnEcg3OSLEmd :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai) {
+    min-width: 132px !important;
+}
+
+html._14wqdluDeDnnEcg3OSLEmd :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* the notifications panel has its own background and border */
+._1UgM1Pm8SbTWX7_2f-crGt {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Menus drawn inside the main window or friends/chat windows can blur what's behind them. */
+html.MillenniumWindow_MainSteamWindow :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai),
+html.friendsui-container :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai) {
+    background: color-mix(in srgb, var(--lm-t) 62%, transparent) !important;
+    backdrop-filter: blur(22px) saturate(1.4) !important;
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: var(--lm-r) !important;
+    box-shadow: var(--lm-shadow), var(--lm-sheen) !important;
+}
+
+:is(._2EstNjFIIZm_WUSKm5Wt7n,.oZw50c4oJ6-r0HP8UWv25) {
+    background: transparent !important;
+    padding: 4px !important;
+}
+
+._2jXHP0742MyApMUVUM8IFn,
+:is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+    border-top: none !important;
+    border-bottom: none !important;
+    border-radius: var(--lm-r-sm) !important;
+    color: var(--lm-text) !important;
+    transition: background-color 0.12s ease !important;
+}
+
+._2jXHP0742MyApMUVUM8IFn:hover,
+:is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):hover,
+:is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):is(._18z-3vkWndCBO5WJgFldRK,.OQmT6NKuekm5HuXQnkl2a) {
+    background: var(--lm-selected) !important;
+    color: #fff !important;
+}
+
+:is(.WUOrULWKkGLl3ZUQdDXg8,.ixiWPQKqTMxnq43WgT3vj),
+.IjIBR_wDDi2N77Oz4KAT4,
+._1Sa12sphmVOOs0on58tDn7,
+._2jXHP0742MyApMUVUM8IFn._21GPYlKBCLsHQpTsHw_RL_ {
+    width: auto !important;
+    height: 1px !important;
+    min-height: 1px !important;
+    padding: 0 !important;
+    margin: 4px 10px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: var(--lm-border-strong) !important;
+    pointer-events: none;
+}
+
+/* ---- Friends status menu (.currentUserContextMenu) ---- */
+
+@keyframes lm-status-menu-open {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0 round 11px);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0 round 11px);
+    }
+}
+
+@keyframes lm-status-menu-close {
+    from {
+        opacity: 1;
+        clip-path: inset(0 0 0 0 round 11px);
+    }
+    to {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0 round 11px);
+    }
+}
+
+@keyframes lm-status-row-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -7px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* no transform on the menu: Steam sizes its window from it */
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai):has(.currentUserContextMenu) {
+    min-width: 176px !important;
+    border-radius: 11px !important;
+    box-sizing: border-box !important;
+}
+
+/* open animation on .ready: clip-path only, without !important so js/menu-anim.js can restart it */
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready:has(.currentUserContextMenu) {
+    animation: lm-status-menu-open 260ms cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+}
+
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).lm-closing:has(.currentUserContextMenu) {
+    animation: lm-status-menu-close var(--lm-menu-close, 160ms) cubic-bezier(0.4, 0, 0.9, 0.6) forwards !important;
+}
+
+.currentUserContextMenu {
+    min-width: 176px !important;
+    padding: 6px !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+}
+
+/* no descriptions under Invisible, Offline and Do Not Disturb */
+.currentUserContextMenu .persona_menu_descriptor,
+.currentUserContextMenu .persona_menu_dnd_descriptor {
+    display: none !important;
+}
+
+/* the statuses, set apart from the other items */
+.currentUserContextMenu .contextMenuSectionContent {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px;
+    padding: 0 0 5px 0 !important;
+    margin: 0 0 3px 0 !important;
+    border-bottom: 1px solid var(--lm-border) !important;
+}
+
+.currentUserContextMenu :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+    position: relative !important;
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 28px 0 10px !important;
+    margin: 0 !important;
+    border-radius: 7px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    color: var(--lm-text) !important;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+/* items cascade in on .ready (no !important, for js/menu-anim.js) */
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready .currentUserContextMenu :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+    animation: lm-status-row-in 210ms cubic-bezier(0.2, 0.85, 0.25, 1) backwards;
+}
+
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready .currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(1) { animation-delay: 45ms; }
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready .currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(2) { animation-delay: 75ms; }
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready .currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(3) { animation-delay: 105ms; }
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready .currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(4) { animation-delay: 135ms; }
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready .currentUserContextMenu > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-of-type(1) { animation-delay: 165ms; }
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready .currentUserContextMenu > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-of-type(2) { animation-delay: 195ms; }
+
+/* status color as a rail on the left, as in the friends list */
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L)::before {
+    content: "";
+    width: 3px;
+    height: 13px;
+    border-radius: 999px;
+    flex: none;
+    background: var(--lm-a);
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(2)::before {
+    background: #eab308;
+}
+
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(3)::before {
+    background: rgba(148, 163, 184, 0.6);
+}
+
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(4)::before {
+    background: rgba(100, 116, 139, 0.42);
+}
+
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):hover::before {
+    transform: scaleY(1.18);
+}
+
+/* the current status: highlighted, check mark on the right */
+.currentUserContextMenu :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):has(.menuChecked) {
+    background: rgba(255, 255, 255, 0.085) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+}
+
+.currentUserContextMenu .contextMenuCheckMark {
+    display: none !important;
+}
+
+.currentUserContextMenu .contextMenuCheckMark.menuChecked {
+    display: block !important;
+    position: absolute !important;
+    left: auto !important;
+    inset-inline-start: auto !important;
+    right: 10px !important;
+    top: 50% !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+    background-color: var(--lm-a) !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5 8 14.5 16 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(2) .contextMenuCheckMark.menuChecked {
+    background-color: #eab308 !important;
+}
+
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(3) .contextMenuCheckMark.menuChecked,
+.currentUserContextMenu .contextMenuSectionContent > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):nth-child(4) .contextMenuCheckMark.menuChecked {
+    background-color: rgba(226, 232, 240, 0.85) !important;
+}
+
+/* Do Not Disturb checkbox row */
+.currentUserContextMenu .DNDCheckBox {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px;
+}
+
+.currentUserContextMenu .DNDCheckBox .DialogCheckbox {
+    width: 15px !important;
+    height: 15px !important;
+    min-width: 15px !important;
+    margin: 0 !important;
+    margin-inline-end: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+    border-radius: 4px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong) !important;
+}
+
+.currentUserContextMenu .DNDCheckBox .DialogCheckbox svg {
+    width: 11px !important;
+    height: 11px !important;
+    margin: 0 !important;
+}
+
+.currentUserContextMenu .DNDCheckBox .DialogCheckbox.Active {
+    background: color-mix(in srgb, var(--lm-a) 55%, var(--lm-panel-strong)) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 80%, transparent) !important;
+}
+
+.currentUserContextMenu .DNDCheckBox .DialogToggle_Label,
+.currentUserContextMenu .DNDCheckBox .DialogToggle_Label span {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    color: inherit !important;
+}
+
+/* pencil icon on Edit Profile Name */
+.currentUserContextMenu > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):last-child {
+    padding-right: 12px !important;
+}
+
+.currentUserContextMenu > :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L):last-child::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex: none;
+    background-color: currentColor;
+    opacity: 0.72;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai):has(.currentUserContextMenu),
+    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).lm-closing:has(.currentUserContextMenu),
+    .currentUserContextMenu :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+        animation: none !important;
+    }
+}
+
+/* Dialog dropdowns (sorting, shelves, settings, properties).
+   DialogMenuPosition stays the scroll container: Steam's PositionMenu() sizes
+   the menu from its scrollHeight. It also carries the styling, so the shadow
+   isn't clipped. */
+html .DialogMenuPosition:has(> ._30wJO3MC4x-I1OWpy1TAeE) {
+    box-sizing: border-box;
+    margin-top: 2px;
+    background: var(--lm-menu-bg) !important;
+    border: none !important;
+    border-radius: var(--lm-r) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen), 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+html.MillenniumWindow_MainSteamWindow .DialogMenuPosition:has(> ._30wJO3MC4x-I1OWpy1TAeE) {
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 24%), 100%), transparent) !important;
+    backdrop-filter: blur(22px) saturate(1.4) !important;
+    border: 1px solid var(--lm-border-strong) !important;
+    box-shadow: var(--lm-shadow), var(--lm-sheen) !important;
+}
+
+html ._30wJO3MC4x-I1OWpy1TAeE {
+    box-sizing: border-box;
+    padding: 4px !important;
+    background: var(--lm-menu-bg) !important;
+    border: none !important;
+    border-radius: var(--lm-r) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen), 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+}
+
+html .DialogMenuPosition > ._30wJO3MC4x-I1OWpy1TAeE._DialogInputContainer,
+html .DialogMenuPosition > ._30wJO3MC4x-I1OWpy1TAeE {
+    margin: 0 !important;
+    padding: 4px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+}
+
+html .DialogMenuPosition ._2oAiZidGyUxL-hfupFDQ2m,
+html ._2oAiZidGyUxL-hfupFDQ2m {
+    border-top: none !important;
+    border-bottom: none !important;
+    border-radius: var(--lm-r-sm) !important;
+    color: var(--lm-text) !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+/* Shelf collection dropdown puts OptionsRule directly on the item below a group break */
+._2U_Y7A-0lddoJdrJBvf8JE {
+    position: relative;
+    margin-top: 9px !important;
+    padding-top: 6px !important;
+    overflow: visible !important;
+}
+
+._2U_Y7A-0lddoJdrJBvf8JE::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: -5px;
+    height: 1px;
+    background: var(--lm-border-strong);
+    pointer-events: none;
+}
+
+html .DialogMenuPosition ._2oAiZidGyUxL-hfupFDQ2m:hover,
+html .DialogMenuPosition ._2oAiZidGyUxL-hfupFDQ2m:focus,
+html ._2oAiZidGyUxL-hfupFDQ2m:hover,
+html ._2oAiZidGyUxL-hfupFDQ2m:focus {
+    background: var(--lm-selected) !important;
+    color: #fff !important;
+}
+
+/* Steam design-system listbox popovers (e.g. Achievements filter & friend compare) */
+._1PUg8GjnBeN7rBK-dcyQFl {
+    padding: 6px !important;
+    border: none !important;
+    border-radius: var(--lm-r) !important;
+    background: var(--lm-menu-bg) !important;
+    box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    filter: none !important;
+    overflow-x: hidden;
+}
+
+html.MillenniumWindow_MainSteamWindow ._1PUg8GjnBeN7rBK-dcyQFl {
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 26%), 100%), transparent) !important;
+    backdrop-filter: blur(22px) saturate(1.4) !important;
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._20oF9tLSfptitLraDOp6X6 {
+    border-radius: var(--lm-r-sm) !important;
+    color: var(--lm-text) !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._20oF9tLSfptitLraDOp6X6[data-focused="true"] {
+    background: var(--lm-hover) !important;
+    color: #fff !important;
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl ._20oF9tLSfptitLraDOp6X6[data-selected="true"] {
+    background: var(--lm-selected) !important;
+    color: #fff !important;
+}
+
+._1PUg8GjnBeN7rBK-dcyQFl [role="separator"] {
+    margin: 4px 6px !important;
+    background: var(--lm-border-strong) !important;
+}
+
+/* ---- Tooltips ---- */
+
+._2FxbHJzYoH024ko7zqcJOf,
+._3XGRklQrZMakU2xaYB0cLD,
+._1JVxK7k1dVGT-XnDTUFrIC,
+._2E5LHvnVEF3dSVV3wrDflm,
+._21nyPZMktcfazRamkio3mT,
+._3dBPIo6i9KV1CJeCMiVgLN,
+._1r2rQNR31snqUSjD_0xTD1 {
+    background: var(--lm-menu-bg) !important;
+    background-image: none !important;
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: var(--lm-shadow), var(--lm-sheen) !important;
+    color: var(--lm-text) !important;
+    text-shadow: none;
+}
+
+html.MillenniumWindow_MainSteamWindow ._2FxbHJzYoH024ko7zqcJOf,
+html.MillenniumWindow_MainSteamWindow ._3XGRklQrZMakU2xaYB0cLD,
+html.MillenniumWindow_MainSteamWindow ._2E5LHvnVEF3dSVV3wrDflm,
+html.MillenniumWindow_MainSteamWindow ._21nyPZMktcfazRamkio3mT,
+html.MillenniumWindow_MainSteamWindow ._3dBPIo6i9KV1CJeCMiVgLN,
+html.MillenniumWindow_MainSteamWindow ._1r2rQNR31snqUSjD_0xTD1 {
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 26%), 100%), transparent) !important;
+    backdrop-filter: blur(20px) saturate(1.4) !important;
+}
+
+._2FxbHJzYoH024ko7zqcJOf {
+    padding: 6px 10px !important;
+}
+
+._3XGRklQrZMakU2xaYB0cLD ._1LhVfNukndDa_XWzq0vdg1 {
+    color: #fff !important;
+}
+
+._3XGRklQrZMakU2xaYB0cLD .i4LuYcvtfPgYKx3qqvKUq {
+    color: var(--lm-text-dim) !important;
+}
+
+/* ---- Steam Settings window ----
+   Its own window, like the friends list: the backdrop on body::before
+   (filled in by the backdrop conditions), glass panels over it. */
+html.MillenniumWindow_Settings,
+html.MillenniumWindow_Settings body {
+    background: var(--lm-base-bg, #07090f) !important;
+}
+
+/* other dialog windows (system info, product code, About, add a non-Steam
+   game...) take the same backdrop; they aren't made transparent for desktop
+   acrylic, so their base stays dark */
+html.ModalDialogPopup:not(.MillenniumWindow_Settings),
+html.ModalDialogPopup:not(.MillenniumWindow_Settings) body {
+    background: #07090f !important;
+}
+
+html.MillenniumWindow_Settings body,
+html.ModalDialogPopup body {
+    isolation: isolate;
+}
+
+html.MillenniumWindow_Settings body::before,
+html.ModalDialogPopup body::before {
+    content: "";
+    position: fixed;
+    inset: calc(var(--lm-blur-px) * -2);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--lm-backdrop, linear-gradient(160deg, #0e1424, #06080e));
+    filter: blur(var(--lm-blur-px)) saturate(1.15);
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingsDialog {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingsDialog_PageListColumn {
+    background: var(--lm-panel-strong) !important;
+    border-right: 1px solid var(--lm-border);
+    box-shadow: var(--lm-sheen);
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) ._1W1to_azoBRG95oNAFpf9Q,
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogBodyText,
+html.MillenniumWindow_GameProperties ._1FyBL6obxHQ2Z2CsaV2Gbz .DialogBody,
+html.MillenniumWindow_GameProperties .TlSg5YiFT0KKv6hj9YlKm,
+html.MillenniumWindow_GameProperties .xaKMOMnrD4cxBofrqNxTd,
+html.MillenniumWindow_GameProperties ._3OwCSCZC5BPFq4X7PLVzKp,
+html.MillenniumWindow_GameProperties .HxqeaLbjhdRiSTK8ZFwxJ,
+html.MillenniumWindow_GameProperties .ndE2py3g1xLteZHqA71zX,
+html.MillenniumWindow_GameProperties ._3cAh02omVEUuC1wX2K36Ma,
+html.MillenniumWindow_GameProperties ._2XRiHTwzDrx3aX2IS0q6Bz {
+    color: rgba(235, 240, 248, 0.84) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingsDialog_PageListItem {
+    border-radius: var(--lm-r-sm);
+    transition: background-color 0.12s ease;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingsDialog_PageListItem:hover {
+    background: var(--lm-hover) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingsDialog_PageListItem.Active {
+    background: var(--lm-selected) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingDialog_ContentColumn,
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingsDialog_PageContent {
+    background: var(--lm-panel) !important;
+    background-image: none !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .PagedSettingsDialog_PageContent {
+    background: transparent !important;
+}
+
+/* setting rows and the big buttons on the Account page */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .Field.Background,
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .SettingsDialogFatButton {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .SettingsDialogFatButton:hover {
+    background: var(--lm-hover) !important;
+}
+
+/* a row Steam builds without Field (Downloads: game update timing) */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) ._3Vl2zkYPoCpw1q_1n28D3z {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm);
+}
+
+/* segmented choices (Library: UI element size; Game Properties toggles) */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .Shared_Radio_Group,
+html.MillenniumWindow_GameProperties .DialogToggleField_Control {
+    gap: 2px;
+    padding: 3px;
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .Shared_Radio_Group .RadioButton,
+html.MillenniumWindow_GameProperties .DialogToggleField_Option {
+    background: transparent !important;
+    background-image: none !important;
+    border-radius: calc(var(--lm-r-sm) - 2px) !important;
+    box-shadow: none !important;
+    color: var(--lm-text-dim) !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .Shared_Radio_Group .RadioButton:hover,
+html.MillenniumWindow_GameProperties .DialogToggleField_Option:hover:not(.Active) {
+    background: var(--lm-hover) !important;
+    color: var(--lm-text) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .Shared_Radio_Group .RadioButton.Active,
+html.MillenniumWindow_GameProperties .DialogToggleField_Option.Active {
+    background: var(--lm-selected) !important;
+    color: #fff !important;
+}
+
+/* Game Properties dropdowns, checkboxes, dividers, and tab tables (DLC, Betas, Controller, Workshop) */
+html.MillenniumWindow_GameProperties .DialogDropDown,
+html.MillenniumWindow_GameProperties ._2V2nc3qHRjg_726Zc2HT28 {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border) !important;
+    transition: background-color 0.12s ease !important;
+}
+
+html.MillenniumWindow_GameProperties .DialogDropDown:hover,
+html.MillenniumWindow_GameProperties ._2V2nc3qHRjg_726Zc2HT28:hover {
+    background: var(--lm-hover) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong) !important;
+}
+
+html.MillenniumWindow_GameProperties .r3hOLjghfVd2FkvKjlsrO {
+    border-top-color: var(--lm-border) !important;
+}
+
+html.MillenniumWindow_GameProperties ._3lj3-GDYOlcoIFB3fFo1ko,
+html.MillenniumWindow_GameProperties ._3sXdOJ9DEh5zdS54_ptwgW,
+html.MillenniumWindow_GameProperties ._3SPlcoJKzx2TM4WVMW9Xpt {
+    background: var(--lm-panel-soft) !important;
+    border: 1px solid var(--lm-border) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: none !important;
+    overflow-x: hidden;
+}
+
+html.MillenniumWindow_GameProperties ._1SKB0Xc7OpWlOlr-wSi8ho,
+html.MillenniumWindow_GameProperties ._2TJyz1F52D-aTOe8RdwFIK {
+    background: var(--lm-panel-strong) !important;
+    border-bottom: 1px solid var(--lm-border) !important;
+}
+
+html.MillenniumWindow_GameProperties .X3pN_ESh0aoxmm2nK65Hu {
+    background: var(--lm-panel-strong) !important;
+    border: 1px solid var(--lm-border) !important;
+    border-bottom: none !important;
+    border-radius: var(--lm-r-sm) var(--lm-r-sm) 0 0 !important;
+}
+
+html.MillenniumWindow_GameProperties ._3jWpi0kJp_piNEvdMufMmy {
+    background: transparent !important;
+    border: 1px solid var(--lm-border) !important;
+    border-radius: 0 0 var(--lm-r-sm) var(--lm-r-sm) !important;
+    box-shadow: none !important;
+}
+
+html.MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._2fy9Xqi70es7wkqy4iOvBE,
+html.MillenniumWindow_GameProperties .pht3SaejGcAJEjNG8d6nd {
+    background: var(--lm-panel-soft) !important;
+}
+
+html.MillenniumWindow_GameProperties ._1LCoWsUrJmZHr7SVX0luaG._231y-BrqpRH85PNLgfseSR {
+    background: transparent !important;
+}
+
+html.MillenniumWindow_GameProperties ._2AQozUFcCfBh1F-oJjSTzj {
+    background: var(--lm-panel-strong) !important;
+}
+
+/* ---- Title bar buttons ---- */
+
+.title-area-highlight {
+    display: none !important;
+}
+
+.title-bar-actions .title-area-icon {
+    border-radius: var(--lm-r-sm) !important;
+    transition: background-color 0.12s ease !important;
+}
+
+.title-bar-actions .title-area-icon:hover {
+    background: var(--lm-hover) !important;
+}
+
+.title-bar-actions .title-area-icon.closeButton:hover {
+    background: #e5484d !important;
+}
+
+/* ---- Dialogs ----
+   Steam's dialog layout: a glass panel over the window's backdrop in dialog
+   windows, and over the library, blurring it, for modals in the main window
+   (account switcher). Buttons, inputs and lists inside follow the theme. */
+html.ModalDialogPopup:not(.MillenniumWindow_Settings):not(.MillenniumWindow_GameProperties) .DialogContent._DialogLayout,
+html.ModalDialogPopup ._2JKpGzeAiwmBdY73bfRXz- {
+    background: var(--lm-panel) !important;
+    background-image: none !important;
+}
+
+/* the modal's accent line on top, and its shadow's corners */
+.ModalPosition_TopBar {
+    display: none !important;
+}
+
+.ModalPosition_Content {
+    border-radius: var(--lm-r);
+}
+
+html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 24%), 100%), transparent) !important;
+    background-image: none !important;
+    backdrop-filter: blur(22px) saturate(1.4);
+    border-radius: var(--lm-r);
+    box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+}
+
+.DialogContent .DialogButton,
+.Woh0kBQCmatzC1daBX9i6 .DialogButton,
+:is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi) {
+    background: var(--lm-panel-strong) !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    color: var(--lm-text) !important;
+    transition: background-color 0.12s ease;
+}
+
+.DialogContent .DialogButton:not(:disabled):hover,
+.Woh0kBQCmatzC1daBX9i6 .DialogButton:not(:disabled):hover,
+:is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi):not(:disabled):hover {
+    background: var(--lm-hover) !important;
+}
+
+.DialogContent .DialogButton.Primary,
+.Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary,
+:is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi) {
+    background: color-mix(in srgb, var(--lm-a) 45%, transparent) !important;
+    color: #fff !important;
+}
+
+.DialogContent .DialogButton.Primary:not(:disabled):hover,
+.Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary:not(:disabled):hover,
+:is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi):not(:disabled):hover {
+    background: color-mix(in srgb, var(--lm-a) 60%, transparent) !important;
+}
+
+.DialogContent .DialogButton:disabled,
+.Woh0kBQCmatzC1daBX9i6 .DialogButton.Disabled {
+    opacity: 0.45;
+}
+
+html.ModalDialogPopup input:is([type="text"], [type="password"], [type="search"], :not([type])),
+.DialogContent input:is([type="text"], [type="password"], [type="search"], :not([type])),
+:is(._12BVjL3eO97hYIP0GX9FM4,._3qmSyGsE3lUbQ3I6EupEkL) {
+    background: var(--lm-panel-soft) !important;
+    border: none !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border) !important;
+    color: var(--lm-text) !important;
+}
+
+/* lists and scrolling panels Steam fills with its own grey */
+._3f3VJUtyLXUf_JDFE-BaQ6,
+._1e6tjguQEHdYIehM9aRmO5 {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm);
+}
+
+/* Install game dialog: drive selector rows and game icon */
+.Oo5JPcEk_erKEYAzYp2nY {
+    background: var(--lm-panel-soft) !important;
+    border: 1px solid var(--lm-border) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: var(--lm-sheen) !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.Oo5JPcEk_erKEYAzYp2nY:hover {
+    background: var(--lm-hover) !important;
+    border-color: var(--lm-border-strong) !important;
+}
+
+.Oo5JPcEk_erKEYAzYp2nY.Active {
+    background: var(--lm-selected) !important;
+    border-color: color-mix(in srgb, var(--lm-a) 55%, transparent) !important;
+    color: #fff !important;
+}
+
+.Oo5JPcEk_erKEYAzYp2nY.Active:hover {
+    background: var(--lm-selected-hover) !important;
+}
+
+._3mitVrK37Z0VhEoNSmfjT8 {
+    border-radius: 6px !important;
+}
+
+._3m0MnUo45wjLOfNLpZ-3KH {
+    background: var(--lm-panel-strong) !important;
+}
+
+/* What's New settings dialog */
+._1n-sV5GdQis4Wh9XN3GJ7L ._DialogInputContainer {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border);
+}
+
+._1n-sV5GdQis4Wh9XN3GJ7L .fyxt0H7Cwfirf9908slPp,
+._1n-sV5GdQis4Wh9XN3GJ7L ._3Hf53stS1-9flruoPqwO0O,
+._1n-sV5GdQis4Wh9XN3GJ7L .DialogToggle_Description {
+    color: rgba(235, 240, 248, 0.78) !important;
+}
+
+._1n-sV5GdQis4Wh9XN3GJ7L ._2C3-Rj_GA3KP7GklMymoPM {
+    border-radius: var(--lm-r-sm);
+}
+
+._1n-sV5GdQis4Wh9XN3GJ7L ._2C3-Rj_GA3KP7GklMymoPM:hover {
+    background: var(--lm-hover) !important;
+}
+
+._1n-sV5GdQis4Wh9XN3GJ7L ._3XBggeqHxK4fIrbu_ULi1y {
+    background: var(--lm-panel-strong) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    color: var(--lm-text) !important;
+}
+
+._1n-sV5GdQis4Wh9XN3GJ7L ._3XBggeqHxK4fIrbu_ULi1y:hover {
+    background: var(--lm-hover) !important;
+}
+
+/* Login window: not a dialog window; its root and form carry Steam's dark
+   gradient. The client's backdrop goes behind them, as in dialog windows. */
+._3NH9aXAeVjt_j6_vKppevN {
+    isolation: isolate;
+    background: #07090f !important;
+}
+
+._3NH9aXAeVjt_j6_vKppevN::before {
+    content: "";
+    position: fixed;
+    inset: calc(var(--lm-blur-px) * -2);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--lm-backdrop, linear-gradient(160deg, #0e1424, #06080e));
+    filter: blur(var(--lm-blur-px)) saturate(1.15);
+}
+
+:is(.TvElg4VsyN1GxOEpTVQc1,._1sGeuKxLHAllGsyObwfOnU) {
+    background: var(--lm-panel) !important;
+    background-image: none !important;
+}
+
+/* ---- Wallpaper card and gallery (js/wallpaper.js) ---- */
+
+[data-lm-hidden="1"] {
+    display: none !important;
+}
+
+/* full row width (the cloned slider row sizes this column to the slider) */
+[data-lm-wallpaper] .FieldRightColumn,
+[data-lm-wallpaper] .FieldChildrenWithIcon,
+[data-lm-wallpaper] .FieldChildrenInner {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+}
+
+.lm-wp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.lm-wp-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    background: #0b0e15 center / cover no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.lm-wp-badge,
+.lm-gallery-badge {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 16px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.lm-wp-badge {
+    backdrop-filter: blur(6px);
+}
+
+.lm-wp-title {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    font-size: 12px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lm-wp-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.lm-wp-button {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    white-space: nowrap;
+}
+
+.lm-wp-button.lm-wp-icon {
+    flex: none;
+    width: 34px !important;
+    padding: 0 !important;
+}
+
+.lm-wp-note {
+    font-size: 12px;
+    color: var(--lm-text-dim);
+}
+
+.lm-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 7, 12, 0.62);
+}
+
+.lm-gallery-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(1100px, 92vw);
+    height: min(760px, 88vh);
+    border-radius: var(--lm-r);
+    background: var(--lm-menu-bg);
+    box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong);
+    overflow: hidden;
+}
+
+.lm-gallery-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--lm-border);
+}
+
+.lm-gallery-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--lm-text);
+    white-space: nowrap;
+}
+
+.lm-gallery-filters {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.lm-gallery-filters button,
+.lm-gallery-close {
+    border: none;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--lm-text-dim);
+    background: var(--lm-hover);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.lm-gallery-filters button.active {
+    color: #fff;
+    background: var(--lm-selected);
+}
+
+.lm-gallery-close {
+    padding: 4px 10px;
+}
+
+.lm-gallery-close:hover,
+.lm-gallery-filters button:hover {
+    color: #fff;
+}
+
+.lm-gallery-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 1 220px;
+    min-width: 140px;
+    height: 28px;
+    padding: 0 8px 0 10px;
+    border-radius: 999px;
+    background: var(--lm-panel-soft);
+    box-shadow: inset 0 0 0 1px var(--lm-border);
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.lm-gallery-search:focus-within {
+    background: var(--lm-hover);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 72%, rgba(255, 255, 255, 0.2));
+}
+
+.lm-gallery-search-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--lm-text-dim);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.lm-gallery-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    color: var(--lm-text);
+}
+
+.lm-gallery-search-input::placeholder {
+    color: var(--lm-text-dim);
+}
+
+.lm-gallery-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--lm-text-dim);
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.lm-gallery-search-clear:hover {
+    color: #fff;
+    background: var(--lm-hover);
+}
+
+.lm-gallery-empty {
+    grid-column: 1 / -1;
+    padding: 64px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--lm-text-dim);
+}
+
+.lm-gallery-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    align-content: start;
+    gap: 12px;
+    padding: 16px;
+    overflow-y: auto;
+    contain: layout style paint;
+}
+
+/* 16:9 via padding: aspect-ratio with overflow hidden collapses grid rows */
+.lm-gallery-card {
+    position: relative;
+    display: block;
+    height: 0;
+    padding: 56.25% 0 0;
+    border: none;
+    border-radius: var(--lm-r-sm);
+    background: #0b0e15;
+    box-shadow: inset 0 0 0 1px var(--lm-border);
+    overflow: hidden;
+    cursor: pointer;
+    contain: layout style paint;
+}
+
+.lm-gallery-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.lm-gallery-card:hover img {
+    transform: scale(1.04);
+}
+
+.lm-gallery-card:hover,
+.lm-gallery-card:focus-visible {
+    outline: 2px solid var(--lm-a);
+    outline-offset: -2px;
+}
+
+.lm-gallery-badge {
+    top: 8px;
+    bottom: auto;
+    background: rgba(8, 12, 20, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.lm-gallery-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 10px 7px;
+    font-size: 12px;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lm-gallery-foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--lm-border);
+}
+
+.lm-gallery-foot button {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--lm-text-dim);
+    background: var(--lm-hover);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.lm-gallery-foot button:hover:not(:disabled) {
+    color: #fff;
+}
+
+.lm-gallery-foot button.active {
+    color: #fff;
+    background: var(--lm-selected);
+}
+
+.lm-gallery-foot button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.lm-gallery-dots {
+    padding: 0 4px;
+    font-size: 12px;
+    color: var(--lm-text-dim);
+    user-select: none;
+}
+
+/* ---- Morphing nav menu (js/morph-nav.js) ----
+   In the main window (.lm-morph-inpage) the panel blurs what's behind it. Over
+   web views it is drawn in the Store supernav popup (html.lm-morph-host), where
+   a frosted fill stands in for the blur. Position and size come from
+   --lm-m* (--x / --y don't take effect: Steam seems to define them). */
+
+html.lm-morph-host,
+html.lm-morph-host body {
+    background: transparent !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+html.lm-morph-host .contextMenu {
+    display: none !important;
+}
+
+.lm-morph {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: var(--lm-mw);
+    height: var(--lm-mh);
+    transform: translate(var(--lm-mx), var(--lm-my));
+    border-radius: var(--lm-r);
+    background: var(--lm-menu-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;   /* geometry is animated by the script */
+}
+
+/* follows the Opacity slider, 24% above it */
+.lm-morph.lm-morph-inpage {
+    z-index: 1000;
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 24%), 100%), transparent);
+    backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);
+}
+
+.lm-morph.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 160ms ease, visibility 0s linear 0s;
+}
+
+.lm-morph-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 150px;
+    padding: 4px;
+    box-sizing: border-box;
+    transition: opacity 200ms ease, transform 260ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lm-morph-page.enter {
+    opacity: 0;
+    transform: translateX(calc(var(--lm-dir) * 28px));
+    transition: none;
+}
+
+.lm-morph-page.leave {
+    opacity: 0;
+    transform: translateX(calc(var(--lm-dir) * -28px));
+    pointer-events: none;
+}
+
+.lm-morph-item {
+    padding: 7px 18px;
+    border: none;
+    border-radius: var(--lm-r-sm);
+    background: transparent;
+    color: var(--lm-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.lm-morph-item:hover,
+.lm-morph-item:focus-visible {
+    background: var(--lm-selected);
+    color: #fff;
+    outline: none;
+}
+
+.lm-morph-item.lm-checked::after {
+    content: "✓";
+    float: right;
+    margin-left: 18px;
+    opacity: 0.85;
+}
+
+/* while a click menu is open, the title bar's blank areas take clicks that close it */
+html.lm-click-menu ._39oUCO1OuizVPwcnnv88no,
+html.lm-click-menu ._30vB9DdsPK7VrZAbb5Q1Av,
+html.lm-click-menu ._3Z3ohQ8-1NKnCZkbS6fvy,
+html.lm-click-menu ._3vCzSrrXZzZjVJFZNg9SGu,
+html.lm-click-menu ._2EQ7ghgqIdjKv9jsQC0Zq9 {
+    -webkit-app-region: no-drag !important;
+    app-region: no-drag !important;
+}
+
+/* the title bar / account button whose menu is open (js/morph-nav.js) */
+.lm-menu-active {
+    background: var(--lm-hover) !important;
+}
+
+.lm-morph-sep {
+    height: 1px;
+    margin: 4px 10px;
+    background: var(--lm-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lm-morph,
+    .lm-morph-page {
+        transition: none;
+    }
+}

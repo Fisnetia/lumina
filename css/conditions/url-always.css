@@ -1,0 +1,35 @@
+/* URL bar: always shown. Over library and other Steam pages the web view
+   stays mounted but hidden (inline display: none); its URL bar row is shown
+   above them instead of the spacer, with the reload button hidden. Its
+   address is rewritten to the Steam path by js/url-bar.js. */
+:root {
+    --lm-url-always: 1;
+}
+
+html ._1rDh5rXSFZJOqCa4UpnI4z > ._1bGewp3tfzqAF6fVTFFUOz[style*="none"] {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    order: -1;
+}
+
+html ._1bGewp3tfzqAF6fVTFFUOz[style*="none"] > :not(.UkR3sY319PuaUNuUWks2K),
+html ._1bGewp3tfzqAF6fVTFFUOz[style*="none"] ._3KaB94Jl4r0hFkthDPJy09 {
+    display: none !important;
+}
+
+/* On Steam pages the globe icon's tooltip would read "#Browser_Loading": the
+   icon ignores the pointer, and a tooltip already open is hidden. */
+html ._1bGewp3tfzqAF6fVTFFUOz[style*="none"] ._3izqEKa-zuPIrUDSm1bRvf._3GFljPJsX8WvOJcPupy_RG {
+    pointer-events: none !important;
+}
+
+html ._1bGewp3tfzqAF6fVTFFUOz[style*="none"] ._3izqEKa-zuPIrUDSm1bRvf ._2_lmTz0tA4NOSle5WaO1PZ,
+html ._1bGewp3tfzqAF6fVTFFUOz[style*="none"] ._3izqEKa-zuPIrUDSm1bRvf ._3vg1vYU7iTWqONciv9cuJN {
+    display: none !important;
+}
+
+html .RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
+    display: none !important;
+}

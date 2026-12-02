@@ -1,0 +1,143 @@
+/* Menus and their items fade in together; fade out on close. */
+:root {
+    --lm-menu-close: 150ms;    /* fade-out on close (read by js/menu-anim.js) */
+}
+
+@keyframes lm-menu-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes lm-menu-fade-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes lm-item-in {
+    from { opacity: 0; transform: translateY(-5px); }
+    to   { opacity: 1; transform: none; }
+}
+
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready,
+.DialogMenuPosition.ready {
+    animation: lm-menu-fade 240ms ease-out backwards;
+}
+
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+    animation: lm-item-in 280ms ease-out backwards;
+}
+
+/* menus that open upward (.lm-up from js/menu-anim.js) rise into place */
+@keyframes lm-item-in-up {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: none; }
+}
+
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready.lm-up :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+    animation-name: lm-item-in-up;
+}
+
+/* Morphing nav menu (js/morph-nav.js) on first open. */
+.lm-morph.open {
+    animation: lm-menu-fade 240ms ease-out backwards;
+}
+
+.lm-morph.open .lm-first .lm-morph-item {
+    animation: lm-item-in 280ms ease-out backwards;
+}
+
+:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).lm-closing {
+    animation: lm-menu-fade-out var(--lm-menu-close) ease-in forwards !important;
+    pointer-events: none !important;
+}
+
+/* Library expand: games fade in together. */
+@keyframes lm-row-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.lm-row-in {
+    animation: lm-row-in 200ms ease-out backwards;
+}
+
+/* Library collapse: games fade out, rows below fade in. */
+:root {
+    --lm-row-out-dur: 120ms;
+}
+
+@keyframes lm-row-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes lm-row-up {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.lm-row-out {
+    animation: lm-row-out var(--lm-row-out-dur) ease-in forwards;
+    pointer-events: none;
+}
+
+.lm-row-up {
+    animation: lm-row-up 180ms ease-out backwards;
+}
+
+/* Game page: fades in on every switch, replayed by js/library-anim.js
+   (outside the hero's 3D context). */
+@keyframes lm-page-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+:is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE) > ._2iE-78WxX2Pj4GHbq7YJiA {
+    animation: lm-page-in 220ms ease-out backwards;
+}
+
+/* Steam Settings: the page body is replaced on every switch (the header stays).
+   It is the scroll container, so its contents move, not its scrollbar. */
+html.MillenniumWindow_Settings .DialogContent_InnerWidth > .DialogBody > *,
+html.MillenniumWindow_GameProperties .DialogContent_InnerWidth > .DialogBody > * {
+    animation: lm-page-in 200ms ease-out backwards;
+}
+
+/* In-window modal dialogs (Install, Uninstall, Account Switcher, confirmations) */
+.FullModalOverlay .ModalOverlayBackground,
+.FullModalOverlay .ModalPosition_Content {
+    animation: lm-page-in 180ms ease-out backwards;
+}
+
+/* Collection page: rows fade in one after another (js/library-anim.js). */
+:root {
+    --lm-cap-step: 35ms;
+}
+
+@keyframes lm-cap-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.lm-cap-in {
+    animation: lm-cap-in 240ms ease-out calc(var(--lm-i, 0) * var(--lm-cap-step)) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root { --lm-menu-close: 0ms; --lm-row-out-dur: 0ms; }
+    .lm-cap-in,
+    .lm-row-up,
+    .lm-row-in,
+    :is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE) > ._2iE-78WxX2Pj4GHbq7YJiA,
+    html.MillenniumWindow_Settings .DialogContent_InnerWidth > .DialogBody > *,
+    html.MillenniumWindow_GameProperties .DialogContent_InnerWidth > .DialogBody > *,
+    .FullModalOverlay .ModalOverlayBackground,
+    .FullModalOverlay .ModalPosition_Content,
+    .lm-morph.open,
+    .lm-morph.open .lm-first .lm-morph-item,
+    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready,
+    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L),
+    .DialogMenuPosition.ready {
+        animation: none !important;
+    }
+}

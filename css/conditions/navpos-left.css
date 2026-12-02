@@ -1,0 +1,14 @@
+/* Nav position: left (read by js/nav-fit.js). */
+:root {
+    --lm-nav-pos: left;
+    --lm-nav-row-left: var(--lm-float-gap);
+}
+
+/* the URL bar shares the second row from the other end (css/library.css) */
+html.lm-nav-row ._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K {
+    align-self: flex-end;
+}
+
+html.lm-nav-row .RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
+    justify-content: flex-end;
+}
