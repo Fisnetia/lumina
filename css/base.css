@@ -413,7 +413,8 @@ html ._30wJO3MC4x-I1OWpy1TAeE {
 }
 
 html .DialogMenuPosition > ._30wJO3MC4x-I1OWpy1TAeE._DialogInputContainer,
-html .DialogMenuPosition > ._30wJO3MC4x-I1OWpy1TAeE {
+html .DialogMenuPosition > ._30wJO3MC4x-I1OWpy1TAeE,
+html .DesktopUI ._2Sj4-UDM-dHSxtxwQ_Pwwz > ._30wJO3MC4x-I1OWpy1TAeE._DialogInputContainer {
     margin: 0 !important;
     padding: 4px !important;
     background: transparent !important;
