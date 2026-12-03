@@ -775,6 +775,7 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 
 .DialogContent .DialogButton,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton,
+.OuOr8hoXOK5yhrOQjB52I,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi) {
     background: var(--lm-panel-strong) !important;
     background-image: none !important;
@@ -787,12 +788,14 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 
 .DialogContent .DialogButton:not(:disabled):hover,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton:not(:disabled):hover,
+.OuOr8hoXOK5yhrOQjB52I:hover,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi):not(:disabled):hover {
     background: var(--lm-hover) !important;
 }
 
 .DialogContent .DialogButton.Primary,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary,
+.OuOr8hoXOK5yhrOQjB52I.Primary,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi) {
     background: color-mix(in srgb, var(--lm-a) 45%, transparent) !important;
     color: #fff !important;
@@ -800,6 +803,7 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 
 .DialogContent .DialogButton.Primary:not(:disabled):hover,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary:not(:disabled):hover,
+.OuOr8hoXOK5yhrOQjB52I.Primary:hover,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi):not(:disabled):hover {
     background: color-mix(in srgb, var(--lm-a) 60%, transparent) !important;
 }
@@ -817,6 +821,169 @@ html.ModalDialogPopup input:is([type="text"], [type="password"], [type="search"]
     border-radius: var(--lm-r-sm) !important;
     box-shadow: inset 0 0 0 1px var(--lm-border) !important;
     color: var(--lm-text) !important;
+}
+
+/* ---- Activity comments ----
+   Game page activity feed and the screenshot viewer window */
+._1JlC29Ic6L-QvL-39X_d-X {
+    border-radius: var(--lm-r-sm) !important;
+    background: var(--lm-panel) !important;
+    border: 1px solid var(--lm-border) !important;
+    box-shadow: var(--lm-sheen) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+._1JlC29Ic6L-QvL-39X_d-X:focus {
+    background: var(--lm-panel-strong) !important;
+    border-color: var(--lm-border-strong) !important;
+}
+
+._2JSyABqFEh-v_dwaTnBydR,
+.bACIuqv-b_9TztCczFK19 {
+    border-radius: 999px !important;
+    background: var(--lm-panel) !important;
+    border: 1px solid var(--lm-border) !important;
+    box-shadow: var(--lm-sheen) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+._2JSyABqFEh-v_dwaTnBydR:hover,
+.bACIuqv-b_9TztCczFK19:hover {
+    background: var(--lm-hover) !important;
+    border-color: var(--lm-border-strong) !important;
+}
+
+._39nnaT_CLE0m_WXVIrAwaG {
+    margin-top: 6px !important;
+    padding: 8px 14px 10px 18px !important;
+    border-radius: var(--lm-r) !important;
+    background: var(--lm-panel) !important;
+    background-image: none !important;
+    border: 1px solid var(--lm-border) !important;
+    box-shadow: var(--lm-sheen) !important;
+}
+
+.FPxfNOUIyMTxA5iyxVWGX,
+._161IKq84RwQO4abJSCqv7q,
+._3i62HEXIhsNTd5-Z4uL3K,
+._35yrbgVC5TQttl8IPVlKQB {
+    border-radius: 6px !important;
+}
+
+.FPxfNOUIyMTxA5iyxVWGX {
+    background: var(--lm-panel-soft) !important;
+    border: 1px solid var(--lm-border) !important;
+}
+
+.FPxfNOUIyMTxA5iyxVWGX:hover,
+._1yWgPveQ73QeYCdLcs6oFQ ._161IKq84RwQO4abJSCqv7q:hover,
+._1yWgPveQ73QeYCdLcs6oFQ ._3i62HEXIhsNTd5-Z4uL3K:hover,
+._1yWgPveQ73QeYCdLcs6oFQ ._35yrbgVC5TQttl8IPVlKQB:hover {
+    background: var(--lm-hover) !important;
+}
+
+/* Screenshot viewer: picture on the left; details, comments and the close
+   button on the right, as tall as the picture. Steam sizes the window to its
+   content and caps the picture itself, so nothing here may depend on the
+   window size. */
+._1Lfu7heMNRsXXo1Yfzsp17:has(> .bAmL1RoRQJ72mvxRb_Mi_) {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.bAmL1RoRQJ72mvxRb_Mi_ {
+    display: grid !important;
+    grid-template-columns: auto 320px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    justify-content: center;
+    gap: 12px 16px;
+    flex: 0 0 auto !important;
+    margin: auto 0;
+    padding: 16px !important;
+    overflow: hidden !important;
+    mask-image: none !important;
+}
+
+._1DyzX9pEE7A4y0qHu9FVmp,
+._1sEyqGyVMdCKf_5sIJnBz2,
+.J0VnCYymogUAJsk2sqyXG,
+._1gvujtNl7v7FpJK6kaMeKZ {
+    display: contents !important;
+}
+
+._1DyzX9pEE7A4y0qHu9FVmp > img {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--lm-r);
+    box-shadow: 0 0 0 1px var(--lm-border-strong), var(--lm-shadow);
+}
+
+/* avatar and name, then the caption, then game and date */
+._1-MBEyCblWLDI_ymHW40W8 {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 10px;
+    padding: 14px !important;
+    border-radius: var(--lm-r);
+    background: var(--lm-panel);
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen);
+}
+
+.dnuQ_w79dTxYmwHu3eNUE {
+    order: 1;
+    gap: 10px;
+}
+
+.dnuQ_w79dTxYmwHu3eNUE > ._1mwKpBRR9eBuLvZRn9vqrX {
+    display: none !important;
+}
+
+._2yt71EY8-YdWa8dBEE1DAW {
+    order: 2;
+    align-self: stretch !important;
+    color: var(--lm-text) !important;
+    text-align: start !important;
+    overflow-wrap: anywhere;
+}
+
+._3Z5_faLuyLDfnOG94I1WDc {
+    order: 3;
+}
+
+/* sized by the row, not its comments, so long threads scroll */
+._2RehCk2PW6YJEWkBk2psYd {
+    grid-column: 2;
+    grid-row: 2;
+    contain: size;
+    overflow: hidden auto;
+}
+
+._2RehCk2PW6YJEWkBk2psYd ._34ZDOJFxOtspOltAZYWy-O {
+    width: auto !important;
+}
+
+._2RehCk2PW6YJEWkBk2psYd ._39nnaT_CLE0m_WXVIrAwaG {
+    margin: 0 !important;
+}
+
+/* Steam shows the like row once the viewer is scrolled to the comments;
+   with them beside the picture there is nothing to scroll */
+._2RehCk2PW6YJEWkBk2psYd ._1yWgPveQ73QeYCdLcs6oFQ {
+    visibility: visible !important;
+}
+
+.OuOr8hoXOK5yhrOQjB52I {
+    grid-column: 2;
+    grid-row: 3;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.WgpsFnN1iOVXybH93MPJL {
+    display: none !important;
 }
 
 /* lists and scrolling panels Steam fills with its own grey */

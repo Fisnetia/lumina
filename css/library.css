@@ -2530,8 +2530,7 @@ html.lm-web-bar .sG1Gf1SWuzJQ8dxDWU6DT {
 }
 
 ._3NofiExBJn85uwEhca2dy7,
-._10oyYsgiC5Hvnoieb7sHLI,
-._1JlC29Ic6L-QvL-39X_d-X {
+._10oyYsgiC5Hvnoieb7sHLI {
     border-radius: var(--lm-r-sm) !important;
     background: var(--lm-panel) !important;
     border: 1px solid var(--lm-border) !important;
@@ -2539,12 +2538,6 @@ html.lm-web-bar .sG1Gf1SWuzJQ8dxDWU6DT {
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-._1JlC29Ic6L-QvL-39X_d-X:focus {
-    background: var(--lm-panel-strong) !important;
-    border-color: var(--lm-border-strong) !important;
-}
-
-._2JSyABqFEh-v_dwaTnBydR,
 ._2RSxEUPGL8Bj016q0Sp3Hx,
 ._39ZurKJQex6v69aXzvc_nj {
     border-radius: 999px !important;
@@ -2554,41 +2547,10 @@ html.lm-web-bar .sG1Gf1SWuzJQ8dxDWU6DT {
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-._2JSyABqFEh-v_dwaTnBydR:hover,
 ._2RSxEUPGL8Bj016q0Sp3Hx:hover,
 ._39ZurKJQex6v69aXzvc_nj:hover {
     background: var(--lm-hover) !important;
     border-color: var(--lm-border-strong) !important;
-}
-
-/* Activity reply / comment thread card */
-._39nnaT_CLE0m_WXVIrAwaG {
-    margin-top: 6px !important;
-    padding: 8px 14px 10px 18px !important;
-    border-radius: var(--lm-r) !important;
-    background: var(--lm-panel) !important;
-    background-image: none !important;
-    border: 1px solid var(--lm-border) !important;
-    box-shadow: var(--lm-sheen) !important;
-}
-
-.FPxfNOUIyMTxA5iyxVWGX,
-._161IKq84RwQO4abJSCqv7q,
-._3i62HEXIhsNTd5-Z4uL3K,
-._35yrbgVC5TQttl8IPVlKQB {
-    border-radius: 6px !important;
-}
-
-.FPxfNOUIyMTxA5iyxVWGX {
-    background: var(--lm-panel-soft) !important;
-    border: 1px solid var(--lm-border) !important;
-}
-
-.FPxfNOUIyMTxA5iyxVWGX:hover,
-._1yWgPveQ73QeYCdLcs6oFQ ._161IKq84RwQO4abJSCqv7q:hover,
-._1yWgPveQ73QeYCdLcs6oFQ ._3i62HEXIhsNTd5-Z4uL3K:hover,
-._1yWgPveQ73QeYCdLcs6oFQ ._35yrbgVC5TQttl8IPVlKQB:hover {
-    background: var(--lm-hover) !important;
 }
 
 /* scroll-to-top pill: the button only, its bar stays transparent */
