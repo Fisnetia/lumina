@@ -2,7 +2,7 @@
 
 A theme for the Steam desktop client, built on [Millennium](https://steambrew.app). It offers liquid glass and acrylic materials, with aurora, image, video and Wallpaper Engine backdrops. Redesigned library, nav menus and friends list.
 
-[中文](README.zh-CN.md)
+[中文](https://github.com/Fisnetia/lumina/blob/main/README.zh-CN.md)
 
 ![Lumina](.github/cover.webp)
 
