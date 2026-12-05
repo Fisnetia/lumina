@@ -2896,3 +2896,14 @@ html.lm-web-bar .sG1Gf1SWuzJQ8dxDWU6DT {
 ._3wZikWklEMl4xapKRF27D_ ._2MWG4Z1oGIxUJUss508nyh {
     border-color: var(--lm-border) !important;
 }
+/* rare achievements: the gold ring reaches past the icon, so the wrappers
+   don't clip and only the picture is rounded */
+._3wZikWklEMl4xapKRF27D_ ._35HN1ogQGkYoZ9t8amdTjs:has(:is(._1R1QQtfmrxNkfIGlKSdDqG,._2HUbCbZUn27MliiC8gRxGB)),
+._3wZikWklEMl4xapKRF27D_ :is(._1DmdUWkRKPlUYGtbBrrRtx,._1fEbX-PfpZ2FhkhttWcm-V):has(> :is(._1R1QQtfmrxNkfIGlKSdDqG,._2HUbCbZUn27MliiC8gRxGB)) {
+    overflow: visible;
+}
+
+._3wZikWklEMl4xapKRF27D_ :is(._2BCoqu4wd4ehkJkelVhjb3,._3s4Rq3jnntBVP7HbJj1RMQ) {
+    border-radius: 10px;
+}
+
