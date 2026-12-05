@@ -2405,13 +2405,14 @@ html.lm-web-bar .sG1Gf1SWuzJQ8dxDWU6DT {
 
 /* Event details over a game page. Steam blurs the page with a backdrop-filter on
    the overlay itself, which would leave the cards nothing to blur, so that blur
-   moves to a pseudo-element under them. */
-._37MAYpIjl0IDA1xVhhsuX8 > div {
+   moves to a pseudo-element under them. The achievements overlay keeps its
+   own blur. */
+._37MAYpIjl0IDA1xVhhsuX8 > div:not(.HruWVPwIDh2FFOOH7OiSs) {
     position: relative;
     backdrop-filter: none !important;
 }
 
-._37MAYpIjl0IDA1xVhhsuX8 > div::before {
+._37MAYpIjl0IDA1xVhhsuX8 > div:not(.HruWVPwIDh2FFOOH7OiSs)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2421,7 +2422,7 @@ html.lm-web-bar .sG1Gf1SWuzJQ8dxDWU6DT {
 }
 
 /* fading in or out */
-._37MAYpIjl0IDA1xVhhsuX8 > div[class]:not([class=""])::before {
+._37MAYpIjl0IDA1xVhhsuX8 > div:not(.HruWVPwIDh2FFOOH7OiSs)[class]:not([class=""])::before {
     opacity: 0;
 }
 
