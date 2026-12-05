@@ -84,18 +84,6 @@ html ._1TdaAqMFadi0UTqilrkelR:hover {
     background: color-mix(in srgb, var(--lm-t) calc(var(--lm-liquid-alpha, 24%) + 14%), transparent) !important;
 }
 
-html.lm-liquid-add-ready ._2foCkpRXhqq0UGVE50BWqj {
-    backdrop-filter: url(#lm-liquid-add) var(--lm-pill-tone);
-}
-
-html.lm-liquid-dl-ready ._2EQ7ghgqIdjKv9jsQC0Zq9 {
-    backdrop-filter: url(#lm-liquid-dl) var(--lm-pill-tone);
-}
-
-html.lm-liquid-friends-ready ._1TdaAqMFadi0UTqilrkelR {
-    backdrop-filter: url(#lm-liquid-friends) var(--lm-pill-tone);
-}
-
 html ._3vCzSrrXZzZjVJFZNg9SGu::before {
     background: color-mix(in srgb, var(--lm-t) calc(var(--lm-liquid-alpha, 24%) + 14%), transparent);
     backdrop-filter: var(--lm-pill-tone);

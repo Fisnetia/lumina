@@ -192,12 +192,9 @@
                reach: 0.92, skip: () => html.classList.contains("lm-gl-panes") }),   // 46px at 50%
         pane({ selector: ".lm-morph.lm-morph-inpage", id: "lm-liquid-menu", ready: "lm-liquid-menu-ready",
                reach: 0.56 }),    // 28px at 50%
-        // bottom bar capsules (36px tall; no dispersion, they sit over
-        // scrolling content) and title bar capsules (32px)
-        ...[["._2foCkpRXhqq0UGVE50BWqj", "add", false],
-            ["._2EQ7ghgqIdjKv9jsQC0Zq9", "dl", false],
-            ["._1TdaAqMFadi0UTqilrkelR", "friends", false],
-            ["._39oUCO1OuizVPwcnnv88no > ._3s0lkohH8wU2do0K1il28Y", "menus", true],
+        // title bar capsules (32px); bottom bar capsules stay frosted CSS glass
+        // because they float over scrolling library and achievements pages
+        ...[["._39oUCO1OuizVPwcnnv88no > ._3s0lkohH8wU2do0K1il28Y", "menus", true],
             ["._3Z3ohQ8-1NKnCZkbS6fvy", "nav", true],
             ["._39oUCO1OuizVPwcnnv88no > ._1-9sir4j_KQiMqdkZjQN0u", "controls", true],
             [".title-bar-actions", "window", true],
