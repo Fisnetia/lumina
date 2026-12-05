@@ -2640,6 +2640,13 @@ html.lm-web-bar .sG1Gf1SWuzJQ8dxDWU6DT {
     border-radius: 6px !important;
 }
 
+/* "+N" tile after the achievement icons: rounded and glassy like them */
+._1rvHQ_ELBAWYmrssg3iNZE > :not(:is(._1DmdUWkRKPlUYGtbBrrRtx,._35HN1ogQGkYoZ9t8amdTjs,._1fEbX-PfpZ2FhkhttWcm-V)) {
+    border-radius: 6px !important;
+    border-color: var(--lm-border-strong) !important;
+    background: var(--lm-panel-soft) !important;
+}
+
 ._3RNWlqbjgrjY8dgjfUoJvY ._3rlhwEkKW72fm952pZicBK {
     border-radius: var(--lm-r-sm) !important;
     border: 1px solid rgba(186, 120, 245, 0.28) !important;
