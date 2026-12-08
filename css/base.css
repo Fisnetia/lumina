@@ -774,6 +774,7 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 }
 
 .DialogContent .DialogButton,
+.chatUploadContainer .DialogButton,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton,
 .OuOr8hoXOK5yhrOQjB52I,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi) {
@@ -787,6 +788,7 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 }
 
 .DialogContent .DialogButton:not(:disabled):hover,
+.chatUploadContainer .DialogButton:not(:disabled):hover,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton:not(:disabled):hover,
 .OuOr8hoXOK5yhrOQjB52I:hover,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi):not(:disabled):hover {
@@ -794,6 +796,7 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 }
 
 .DialogContent .DialogButton.Primary,
+.chatUploadContainer .DialogButton.Primary,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary,
 .OuOr8hoXOK5yhrOQjB52I.Primary,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi) {
@@ -802,6 +805,7 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 }
 
 .DialogContent .DialogButton.Primary:not(:disabled):hover,
+.chatUploadContainer .DialogButton.Primary:not(:disabled):hover,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton.Primary:not(:disabled):hover,
 .OuOr8hoXOK5yhrOQjB52I.Primary:hover,
 :is(._3r0A-NOc7ara3PHSF3Irh,._1iV-SYZJ3fUTepUJrqIiDi):not(:disabled):hover {
@@ -809,6 +813,7 @@ html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
 }
 
 .DialogContent .DialogButton:disabled,
+.chatUploadContainer .DialogButton:disabled,
 .Woh0kBQCmatzC1daBX9i6 .DialogButton.Disabled {
     opacity: 0.45;
 }
