@@ -1258,21 +1258,367 @@ html.ModalDialogPopup input:is([type="text"], [type="password"], [type="search"]
     background: var(--lm-hover) !important;
 }
 
-/* Login window: not a dialog window; its root and form carry Steam's dark
-   gradient. The client's backdrop goes behind them, as in dialog windows. */
-.sSIOLcAFl2k- {
+/* Login window: not a dialog window; its root and embedded forms carry Steam's
+   dark gradient. Put the client's backdrop behind the entire login window and
+   unify the Steam Guard screens as matching glass cards. */
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-) {
     isolation: isolate;
     background: #07090f !important;
+    border: 1px solid var(--lm-border) !important;
+    box-shadow: none !important;
 }
 
-.sSIOLcAFl2k-::before {
+:is(.lm-unmapped-Login,.nDeyaiwwOlE-)::before {
     content: "";
     position: fixed;
-    inset: calc(var(--lm-blur-px) * -2);
+    inset: calc(max(var(--lm-blur-px), 12px) * -2);
     z-index: -1;
     pointer-events: none;
     background: var(--lm-backdrop, linear-gradient(160deg, #0e1424, #06080e));
-    filter: blur(var(--lm-blur-px)) saturate(1.15);
+    filter: blur(max(var(--lm-blur-px), 12px)) saturate(1.2) brightness(0.76);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4-,
+:is(.lm-unmapped-EmbeddedRoot,.u95III-ojfU-) {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- {
+    min-height: 0 !important;
+    flex: 1 1 auto;
+    padding: 8px 40px 28px !important;
+    box-sizing: border-box;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.zS2JKIAoqLs-,.yZaMpZXHYac-) {
+    color: var(--lm-text-dim);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.zS2JKIAoqLs-,.yZaMpZXHYac-) > span {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Mobile confirmation card and 5-digit / backup code card share one glass surface */
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- ._8tHxNur8iVQ- {
+    box-sizing: border-box;
+    width: min(500px, calc(100% - 48px));
+    max-width: 500px;
+    background: var(--lm-panel-strong) !important;
+    backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: var(--lm-r) !important;
+    box-shadow: var(--lm-sheen), 0 14px 36px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Mobile confirmation waiting card */
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div) {
+    align-items: center;
+    gap: 20px;
+    padding: 16px 28px 0;
+    overflow: hidden;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div) > img {
+    display: block;
+    flex-shrink: 0;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- section > div:has(> img + div) > div {
+    margin-top: 0;
+    padding: 0 0 16px;
+    color: var(--lm-text);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 26px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Steam Guard code / backup code entry card */
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- ._8tHxNur8iVQ- {
+    align-items: center;
+    gap: 18px;
+    padding: 24px 28px 22px;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- {
+    background: transparent !important;
+    border: none !important;
+    gap: 12px;
+    padding: 4px 0 6px;
+    max-width: none;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- input {
+    box-sizing: border-box;
+    width: 48px;
+    height: 56px;
+    padding: 0;
+    border-radius: var(--lm-r-sm);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--lm-border-strong);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 600;
+    caret-color: var(--lm-a);
+    transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- input:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- .SoYZJobaqlk- input:focus {
+    background: color-mix(in srgb, var(--lm-a) 12%, rgba(255, 255, 255, 0.06));
+    border-color: color-mix(in srgb, var(--lm-a) 65%, transparent);
+    border-bottom-color: var(--lm-a);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lm-a) 22%, transparent);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.D2uDRCBsrJQ-,.urTXd9G8cNM-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.Fsg2NY7aTBE-,.tk1GT5on9gQ-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.VyhXq6ig-8k-,._4cSRMvOczro-) {
+    gap: 16px;
+    padding: 2px 0 0;
+    justify-content: center;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.wOoCP2cMDao-,.EUZmbwRThEY-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.den22bE-4VM-,.koI0X-poWGo-) {
+    color: var(--lm-text);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.Mo7i8adYOQ8-,.ik9s3tnOv3M-) {
+    color: var(--lm-a);
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(._39JSuk4toh4-,.QDXFvQ1VRGs-),
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.yE8XXuecnPI-,.iI4-KPYmClQ-) {
+    color: var(--lm-a) !important;
+    width: 30px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--lm-a) 35%, transparent));
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-) {
+    color: var(--lm-text-dim) !important;
+    font-size: 13px;
+    text-decoration: none !important;
+    transition: color 0.14s ease;
+}
+
+:is(._3M1tVbU6uAM-,.VFALyjRcbQY-).rvRWTXNBcK4- :is(.aDxXoSR2-2M-,.jNVO0gjPKqI-):hover {
+    color: var(--lm-a) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+/* Desktop login loading screen: circular avatar with an outer Windows-style
+   progress ring on the left, persona name below it, centered status text that
+   fades in upward on state changes. */
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .u2hG82azhSk-,
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .ToVqP8nsCN8- > img {
+    display: none !important;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .ToVqP8nsCN8- {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._0R2teCjQnX0- {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr) 108px;
+    grid-template-rows: auto;
+    column-gap: 24px;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    margin-top: 0;
+    padding: 0 40px 30px;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .Bpm70Aoxu4o- {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._96IfoOQ-HGU- {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    flex-shrink: 0;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._96IfoOQ-HGU- > img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.lm-win-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    visibility: visible;
+    transform-origin: center;
+    animation: lm-win-spin 2s linear infinite;
+}
+
+.lm-win-ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 3;
+}
+
+.lm-win-ring-arc {
+    fill: none;
+    stroke: var(--lm-a);
+    stroke-width: 3;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lm-a) 45%, transparent));
+    animation: lm-win-dash 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes lm-win-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes lm-win-dash {
+    0% {
+        stroke-dasharray: 12 308;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 205 308;
+        stroke-dashoffset: -75;
+    }
+    100% {
+        stroke-dasharray: 12 308;
+        stroke-dashoffset: -308;
+    }
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .gWtosMKtI5M- {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 164px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.01em;
+    color: var(--lm-text);
+    overflow-wrap: anywhere;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) ._66wxc2vLW9A- {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.lm-login-text-in {
+    animation: lm-login-text-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lm-login-text-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: center;
+    position: relative;
+    top: 10px;
+    width: min(220px, 100%);
+    height: auto;
+    margin: 0;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU-:has([role="progressbar"]) {
+    top: 0;
+    margin-bottom: 18px;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- [role="progressbar"] {
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- [role="progressbar"] > div {
+    border-radius: 999px;
+    background: var(--lm-a) !important;
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- button,
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- .DialogButton {
+    height: 28px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 26px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--lm-border-strong);
+    color: var(--lm-text);
+}
+
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- button:hover,
+.ALIKoeQQuBs-:has(.Bpm70Aoxu4o-) .TarvQgON2HU- .DialogButton:hover {
+    background: rgba(255, 255, 255, 0.2);
 }
 
 :is(.lm-unmapped-EmbeddedRoot,.u95III-ojfU-) {
