@@ -96,6 +96,90 @@ html._75X6HzwBhoc- :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
     box-shadow: none !important;
 }
 
+/* ---- Desktop notifications (friend in game, online, download done...) ----
+   Each toast is its own transparent window the size of the card, like the
+   popup menus: the card is painted nearly opaque, without Steam's logo. */
+.CXb21c2ZXTU- {
+    box-sizing: border-box;
+    background: var(--lm-menu-bg) !important;
+    border-radius: var(--lm-r) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    overflow: hidden;
+}
+
+.FVX0fiKw0DU- {
+    display: none !important;
+}
+
+.CXb21c2ZXTU- :is(._7RrKcAtiPe4-,.PqHuV1F7Sv8-,.ZNq5W-8f7zI-,.-zer0dmCap8-) {
+    padding: 10px 12px !important;
+    background: transparent !important;
+}
+
+.CXb21c2ZXTU- img:is(.EMODpr0Dv34-,.XA47jRZ-kl4-,.wtEvuR05t3A-,.xtE8KTSnKUA-) {
+    border-radius: 9px;
+}
+
+/* status: a short rounded bar beside the avatar */
+.CXb21c2ZXTU- :is(.tB4PMZSfdbY-,.f0Hsd0awDV4-,.ZQ9KB1rwRQg-,.SOvv-GU65aM-,.DBZ71dmOhCs-) {
+    align-self: center !important;
+    width: 3px !important;
+    height: 28px;
+    margin-left: 6px;
+    border: none !important;
+    border-radius: 2px;
+    box-shadow: none !important;
+    background-color: color-mix(in srgb, var(--lm-a) 85%, #fff) !important;
+}
+
+.CXb21c2ZXTU- :is(.tB4PMZSfdbY-,.f0Hsd0awDV4-,.ZQ9KB1rwRQg-,.SOvv-GU65aM-,.DBZ71dmOhCs-).ingame {
+    background-color: #4ade80 !important;
+}
+
+.CXb21c2ZXTU- :is(.tB4PMZSfdbY-,.f0Hsd0awDV4-,.ZQ9KB1rwRQg-,.SOvv-GU65aM-,.DBZ71dmOhCs-).offline {
+    background-color: rgba(233, 237, 243, 0.35) !important;
+}
+
+/* away: a solid amber bar, as in the friends list */
+.CXb21c2ZXTU- :is(.tB4PMZSfdbY-,.f0Hsd0awDV4-,.ZQ9KB1rwRQg-,.SOvv-GU65aM-,.DBZ71dmOhCs-).awayOrSnooze {
+    -webkit-mask: none !important;
+    mask: none !important;
+    opacity: 1 !important;
+    background-color: #eab308 !important;
+}
+
+.CXb21c2ZXTU- :is(.OEzvcc-ZDP8-,.TnxZW77DWnQ-,.d2EnQhrLBGU-,.a1l1nhz8GFU-,.vjeKRorxqWY-,._5TOP1rhjK9g-,.sx4zgdWAd0o-,.IHFgWI28RyQ-,.mD402PM9LNI-,.hb8I9nrUVgQ-,.vh0iw1lL5CY-,.NEo8X8QqZw4-,.fB5YR-MLIdY-,.T1MyykVzIpg-,.TNVPWMxhRBU-,._8wLjaxcCiKw-,.NUhUIrA3kZQ-,.my-wZxftrYo-,.TwCeEUEw3bU-,.WlX0BwO2rYs-,.WKgRiS6f9K0-,.DWq1gCb5dGw-,.T-dHAYRCQio-,.yqOJBWCE-es-,.ZhujcVkN24g-,.-K9zwTpW3Rs-,.lm-unmapped-Content,.OlUflhAbxv4-,.HBoQhL-6o2c-) {
+    margin-left: 10px !important;
+}
+
+.CXb21c2ZXTU- :is(.zjVsj76E2R8-, ._7oz9f6rW2cU-) {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.CXb21c2ZXTU- .zjVsj76E2R8- {
+    color: #86efac !important;
+}
+
+.CXb21c2ZXTU- ._7oz9f6rW2cU- {
+    color: color-mix(in srgb, var(--lm-a) 85%, #fff) !important;
+}
+
+.CXb21c2ZXTU- ._7afQKD77pDA- {
+    color: var(--lm-text-dim) !important;
+}
+
+.CXb21c2ZXTU- :is(.JXv-qDT9fmY-,.-V10ZWmz3JE-,._5LTIC-a3DVw-,.iq-v-asRRbU-,.ZdffSRg3VXA-,.u-2dfrrZjSE-,.R3vWHNGFt0E-,.RgygOWQwsUE-,.lm-unmapped-Body,.yrydBXQCfps-,.JTbBfvpTUbU-,._6Ml70U-lywg-,.iFO2P-BIJxE-,.fb22o7-xTKE-,.YxLrgkowygo-,._7Ul8rpgfZss-,._5UPRr10HRlY-,.cBpThHSPMCk-,.mVeu1UaJrPw-,.K-7DagUlU0Q-,.gxf2EZ21nhE-,.nMUoD4v0ldw-) {
+    font-size: 11.5px !important;
+    color: var(--lm-text-dim) !important;
+}
+
+.CXb21c2ZXTU- :is(.gjh8Tjr2MBw-,.wBXWQ5Q8nYo-,.jaUnEfQ-Vho-,.eemnb-pzGzA-) {
+    font-size: 12px !important;
+    font-weight: 600;
+    color: #4ade80 !important;
+}
+
 /* Menus drawn inside the main window or friends/chat windows can blur what's behind them. */
 html.MillenniumWindow_MainSteamWindow :is(.JFSzUCtMXFw-,.tWKaLgB0owM-),
 html.friendsui-container :is(.JFSzUCtMXFw-,.tWKaLgB0owM-) {
