@@ -19,19 +19,19 @@
    content rather than on the pane: a pane with backdrop-filter would let glass
    inside it (cards, overlays, the filter pane) blur only the pane's content,
    never the wallpaper behind. */
-html ._3x1HklzyDs4TEjACrRO2tB,
-html :is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j) {
+html .jsz9DAW75D8-,
+html :is(.YohatNk4kL4-,._5vCM-W9orgY-) {
     position: relative;
     background: transparent !important;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3) !important;
 }
 
-html :is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j) {
+html :is(.YohatNk4kL4-,._5vCM-W9orgY-) {
     z-index: 0;
 }
 
-html ._3x1HklzyDs4TEjACrRO2tB::before,
-html :is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j)::before {
+html .jsz9DAW75D8-::before,
+html :is(.YohatNk4kL4-,._5vCM-W9orgY-)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -43,13 +43,13 @@ html :is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j)::before {
     pointer-events: none;
 }
 
-html ._3x1HklzyDs4TEjACrRO2tB::before {
+html .jsz9DAW75D8-::before {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.14),
         inset 0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 
-html :is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j)::after {
+html :is(.YohatNk4kL4-,._5vCM-W9orgY-)::after {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.14),
         inset 0 0 0 1px rgba(255, 255, 255, 0.09);
@@ -70,9 +70,9 @@ html .lm-morph.lm-morph-inpage {
 }
 
 /* Floating bottom bar capsules and merged web bottom bar */
-html ._2foCkpRXhqq0UGVE50BWqj,
-html ._2EQ7ghgqIdjKv9jsQC0Zq9,
-html ._1TdaAqMFadi0UTqilrkelR {
+html .HlivdmRReCw-,
+html .sefPSwJDinI-,
+html .h6ztqgqtW-M- {
     background-color: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 10%), 100%), transparent) !important;
     background-image: var(--lm-acrylic-noise) !important;
     backdrop-filter: var(--lm-acrylic-pill);
@@ -82,13 +82,13 @@ html ._1TdaAqMFadi0UTqilrkelR {
         0 6px 18px rgba(0, 0, 0, 0.28) !important;
 }
 
-html ._2foCkpRXhqq0UGVE50BWqj:hover,
-html ._2EQ7ghgqIdjKv9jsQC0Zq9:hover,
-html ._1TdaAqMFadi0UTqilrkelR:hover {
+html .HlivdmRReCw-:hover,
+html .sefPSwJDinI-:hover,
+html .h6ztqgqtW-M-:hover {
     background-color: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 20%), 100%), transparent) !important;
 }
 
-html ._3vCzSrrXZzZjVJFZNg9SGu::before {
+html ._--1xTZwIX4E-::before {
     background-color: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 16%), 100%), transparent);
     background-image: var(--lm-acrylic-noise);
     backdrop-filter: var(--lm-acrylic-pill);
@@ -96,11 +96,11 @@ html ._3vCzSrrXZzZjVJFZNg9SGu::before {
 }
 
 /* Title bar capsules and URL bar */
-html ._39oUCO1OuizVPwcnnv88no > ._3s0lkohH8wU2do0K1il28Y,
-html ._3Z3ohQ8-1NKnCZkbS6fvy,
-html ._39oUCO1OuizVPwcnnv88no > ._1-9sir4j_KQiMqdkZjQN0u,
+html .oLRWSnXHl10- > .wea-05Lcymo-,
+html .AvYYV-KXj-0-,
+html .oLRWSnXHl10- > .vhl-71y9Fbg-,
 html.MillenniumWindow_MainSteamWindow .title-bar-actions,
-html ._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K {
+html .AG1LMhd36Ls- ._2qaCGzBcyVI- {
     background-color: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 8%), 100%), transparent) !important;
     background-image: var(--lm-acrylic-noise) !important;
     border-color: rgba(255, 255, 255, 0.11) !important;

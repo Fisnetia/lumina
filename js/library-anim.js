@@ -15,8 +15,8 @@
     if (window.__lmLibAnim) return;
     window.__lmLibAnim = true;
 
-    const COLLAPSE = ".ehAsUVkW87U5OHZJohB5N";
-    const COLLAPSED = "._1u3dMjGnp9Hs5DrFMRFHtH".slice(1);
+    const COLLAPSE = ".mffx6wf2yj0-";
+    const COLLAPSED = ".y7cITsH-IaM-".slice(1);
     let replaying = false;
     let pending = null;   // the collapse currently held back (see the click handler)
 
@@ -201,12 +201,12 @@
 
     // the hero needs no replay: its animation starts with HeaderLoaded, re-added on every switch
     const PAGE_PARTS = [
-        ":is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE) > ._2iE-78WxX2Pj4GHbq7YJiA",
-        "._27RcNu8aXKBpYkHcNNrt-X .OhSdLYuggDtBcWjYP0j_9",
-        "._1U7LKpx70kEsz3jJwAFOi- ._2zxzStp5qY5M1evOm8keES",
-        "._1U7LKpx70kEsz3jJwAFOi- ._1YbtIWcfkQJOysLXQbwzRf",
-        "._1U7LKpx70kEsz3jJwAFOi- .z8GYwNt_nbBZrf7OVjs-s",
-        "._3-V8vjmrwuJM6Ws3tsjFJj",
+        ":is(.OzdLja6bRd4-,.Ts7QPz3pNsA-) > .Rt1W3uXgXFk-",
+        ".e7kJUePEtDg- .HXrEg6CEJKI-",
+        ".xs-pwV5Sklo- ._1U-YrJoaZK4-",
+        ".xs-pwV5Sklo- .r-2mVh4ikSM-",
+        ".xs-pwV5Sklo- ._9qK8flCJvd4-",
+        ".dK5e9X-GnA8-",
     ].join(",");
 
     const hasAnim = (el) => getComputedStyle(el).animationName !== "none";
@@ -225,7 +225,7 @@
      * hidden (.lm-page-wait, also covers a remounted page) until its content
      * changes and two frames run on time, then played from the start. */
     let waiting = null;
-    const MAIN = ":is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE)";
+    const MAIN = ":is(.OzdLja6bRd4-,.Ts7QPz3pNsA-)";
 
     const playWhenSettled = (main, play) => {
         if (waiting) waiting.stop();
@@ -259,13 +259,13 @@
 
     const playCollection = () => {
         const main = document.querySelector(MAIN);
-        const grid = main && main.querySelector(".rz1mrOnj9WN6UErES7qsq ._3vHkmRShhzwd67_MtEq8-n");
+        const grid = main && main.querySelector(".UYRGqIOA01g- .mZ-HBoqhfHg-");
         if (!grid) return;
         const view = main.getBoundingClientRect();
-        const controls = grid.closest(".rz1mrOnj9WN6UErES7qsq");
+        const controls = grid.closest(".UYRGqIOA01g-");
         const head = [controls.parentElement.querySelector(":scope > .Header"),
-            controls.querySelector(":scope > .BpxCzVzPf5Y8EFlz5bZrP")].filter(Boolean);
-        const cards = [...grid.querySelectorAll(".WYgDg9NyCcMIVuMyZ_NBC")].map(b => [b.parentElement, b.getBoundingClientRect()])
+            controls.querySelector(":scope > .dRimiGcGOyM-")].filter(Boolean);
+        const cards = [...grid.querySelectorAll("._8yMpZzQWXLQ-")].map(b => [b.parentElement, b.getBoundingClientRect()])
             .filter(([, r]) => r.bottom > view.top && r.top < view.bottom);
         const tops = [...new Set(cards.map(([, r]) => Math.round(r.top)))].sort((a, b) => a - b);
         const items = [...head.map((el, i) => [el, i]),
@@ -279,7 +279,7 @@
      * The block above the shelves (What's New), each shelf's header and each
      * visible row of capsules, numbered from the top. */
 
-    const HOME = "._3Sb2o_mQ30IDRh0C72QUUu";
+    const HOME = ".-Jz-lDb1AVM-";
     const playHome = () => {
         const main = document.querySelector(MAIN);
         const home = main && main.querySelector(HOME);
@@ -290,8 +290,8 @@
             return r.height > 0 && r.bottom > view.top && r.top < view.bottom ? r : null;
         };
         const els = [...[...home.parentElement.children].filter(c => c !== home),
-                     ...home.querySelectorAll("._23SnllqT_AqZ1C_QHcNQ4Z"),
-                     ...[...home.querySelectorAll(".WYgDg9NyCcMIVuMyZ_NBC")].map(b => b.parentElement)];
+                     ...home.querySelectorAll(".MhmN-N-2kUI-"),
+                     ...[...home.querySelectorAll("._8yMpZzQWXLQ-")].map(b => b.parentElement)];
         const items = els.map(el => [el, shown(el)]).filter(([, r]) => r);
         const tops = [...new Set(items.map(([, r]) => Math.round(r.top)))].sort((a, b) => a - b);
         items.forEach(([el, r]) => { el.classList.remove("lm-cap-in"); el.style.setProperty("--lm-i", String(tops.indexOf(Math.round(r.top)))); });
@@ -302,10 +302,10 @@
     // collections overview: its header, then each row of collection tiles
     const playCollections = () => {
         const main = document.querySelector(MAIN);
-        const page = main && main.querySelector(".u1xD3KJEgksF_J_5TLZzO");
+        const page = main && main.querySelector(".v-FPNUwrkrc-");
         if (!page) return;
         const view = main.getBoundingClientRect();
-        const els = [...page.querySelectorAll("._2Th-vimU76KOpmdy45yu52, ._3IWn-2rn7x98o5fDd0rAxb")];
+        const els = [...page.querySelectorAll(".XdvV8WlmhsA-, .wtOWS2NgsTY-")];
         const items = els.map(el => [el, el.getBoundingClientRect()])
             .filter(([, r]) => r.height > 0 && r.bottom > view.top && r.top < view.bottom);
         const tops = [...new Set(items.map(([, r]) => Math.round(r.top)))].sort((a, b) => a - b);
@@ -334,7 +334,7 @@
     };
 
     const findHistory = () => {
-        const el = document.querySelector("._7AlhCx3XGzBeIrQaCneUD");
+        const el = document.querySelector("._9i6wly5eFP8-");
         const key = el && Object.keys(el).find(k => k.startsWith("__reactFiber"));
         for (let f = key && el[key], i = 0; f && i < 300; f = f.return, i++) {
             const p = f.memoizedProps;

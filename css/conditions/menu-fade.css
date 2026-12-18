@@ -18,12 +18,12 @@
     to   { opacity: 1; transform: none; }
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready,
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready,
 .DialogMenuPosition.ready {
     animation: lm-menu-fade 240ms ease-out backwards;
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
     animation: lm-item-in 280ms ease-out backwards;
 }
 
@@ -33,7 +33,7 @@
     to   { opacity: 1; transform: none; }
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready.lm-up :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-up :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
     animation-name: lm-item-in-up;
 }
 
@@ -46,7 +46,7 @@
     animation: lm-item-in 280ms ease-out backwards;
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).lm-closing {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).lm-closing {
     animation: lm-menu-fade-out var(--lm-menu-close) ease-in forwards !important;
     pointer-events: none !important;
 }
@@ -92,7 +92,7 @@
     to   { opacity: 1; }
 }
 
-:is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE) > ._2iE-78WxX2Pj4GHbq7YJiA {
+:is(.OzdLja6bRd4-,.Ts7QPz3pNsA-) > .Rt1W3uXgXFk- {
     animation: lm-page-in 220ms ease-out backwards;
 }
 
@@ -128,15 +128,15 @@ html.MillenniumWindow_GameProperties .DialogContent_InnerWidth > .DialogBody > *
     .lm-cap-in,
     .lm-row-up,
     .lm-row-in,
-    :is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE) > ._2iE-78WxX2Pj4GHbq7YJiA,
+    :is(.OzdLja6bRd4-,.Ts7QPz3pNsA-) > .Rt1W3uXgXFk-,
     html.MillenniumWindow_Settings .DialogContent_InnerWidth > .DialogBody > *,
     html.MillenniumWindow_GameProperties .DialogContent_InnerWidth > .DialogBody > *,
     .FullModalOverlay .ModalOverlayBackground,
     .FullModalOverlay .ModalPosition_Content,
     .lm-morph.open,
     .lm-morph.open .lm-first .lm-morph-item,
-    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready,
-    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L),
+    :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready,
+    :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready :is(._76JQCA2LSJ0-,.O19fZ13-A5w-),
     .DialogMenuPosition.ready {
         animation: none !important;
     }

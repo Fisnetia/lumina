@@ -25,16 +25,16 @@
 
     const html = document.documentElement;
     const isMain = html.classList.contains("MillenniumWindow_MainSteamWindow");
-    if (html.matches("._14wqdluDeDnnEcg3OSLEmd, .HoverPopup")) return;
+    if (html.matches("._75X6HzwBhoc-, .HoverPopup")) return;
     const inBody = html.classList.contains("friendsui-container") || html.classList.contains("ModalDialogPopup");
-    const FRAME = "._3mz8wQ6Q44B8P7pzPP4Iyw";
-    const CONTENT_FRAME = "._1rDh5rXSFZJOqCa4UpnI4z";
-    const LOCAL_CONTENT = ".RGNMWtyj73_-WdhflrmuY";
-    const WEB_WRAPPER = `${CONTENT_FRAME} > ._1bGewp3tfzqAF6fVTFFUOz`;
-    const LOGIN = "._3NH9aXAeVjt_j6_vKppevN";
-    const LEFT_PANE = "._3x1HklzyDs4TEjACrRO2tB";
-    const RIGHT_PANE = ":is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j)";
-    const INGAME_SEL = "._3yD46y5pd3zOGR7CzKs0mC.ingame, ._3yD46y5pd3zOGR7CzKs0mC .avatarHolder.ingame";
+    const FRAME = ".sVA9AvgOey4-";
+    const CONTENT_FRAME = ".XE0-5ReyAJc-";
+    const LOCAL_CONTENT = ".HlxcAb-IEBU-";
+    const WEB_WRAPPER = `${CONTENT_FRAME} > .AG1LMhd36Ls-`;
+    const LOGIN = ".sSIOLcAFl2k-";
+    const LEFT_PANE = ".jsz9DAW75D8-";
+    const RIGHT_PANE = ":is(.YohatNk4kL4-,._5vCM-W9orgY-)";
+    const INGAME_SEL = ".VqBHOVNze5M-.ingame, .VqBHOVNze5M- .avatarHolder.ingame";
     const shouldPause = () => document.hidden || (isMain && !document.hasFocus() && !!document.querySelector(INGAME_SEL));
     // the login window is told apart by its content, which renders late
     const host = () => isMain ? document.querySelector(FRAME)

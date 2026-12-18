@@ -20,10 +20,10 @@
     if (!html.classList.contains("MillenniumWindow_MainSteamWindow")) return;
 
     const GAP = 8;
-    const TOP = "._3Z7VQ1IMk4E3HsHvrkLNgo";
-    const NAV = "._3Z3ohQ8-1NKnCZkbS6fvy";
-    const MENUS = "._3s0lkohH8wU2do0K1il28Y";
-    const CONTROLS = "._1-9sir4j_KQiMqdkZjQN0u";
+    const TOP = ".d6lC1DgobB8-";
+    const NAV = ".AvYYV-KXj-0-";
+    const MENUS = ".wea-05Lcymo-";
+    const CONTROLS = ".vhl-71y9Fbg-";
     const POSITIONS = ["center", "left", "right"];
 
     let pos = "center";

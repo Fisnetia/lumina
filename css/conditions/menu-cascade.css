@@ -17,7 +17,7 @@
     to   { clip-path: inset(-60px -60px 100% -60px); opacity: 0; }
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).lm-closing {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).lm-closing {
     animation: lm-menu-rollup var(--lm-menu-close) cubic-bezier(0.4, 0, 0.9, 0.6) forwards !important;
     pointer-events: none !important;
 }
@@ -32,12 +32,12 @@
     to   { opacity: 1; transform: none; }
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready,
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready,
 .DialogMenuPosition.ready {
     animation: lm-menu-unroll var(--lm-menu-unroll) cubic-bezier(0.25, 0.7, 0.25, 1) backwards;
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
     animation: lm-item-in var(--lm-item-dur) cubic-bezier(0.25, 0.7, 0.25, 1)
         calc(var(--lm-item-start) + var(--lm-i, 0) *
              min(var(--lm-item-step), var(--lm-item-spread) / max(var(--lm-n, 1) - 1, 1)))
@@ -62,17 +62,17 @@
     to   { opacity: 1; transform: none; }
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready.lm-up {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-up {
     animation-name: lm-menu-unroll-up;
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready.lm-up :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L) {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-up :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
     animation-name: lm-item-in-up;
     animation-delay: calc(var(--lm-item-start) + (var(--lm-n, 1) - 1 - var(--lm-i, 0)) *
         min(var(--lm-item-step), var(--lm-item-spread) / max(var(--lm-n, 1) - 1, 1)));
 }
 
-:is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).lm-up.lm-closing {
+:is(.JFSzUCtMXFw-,.tWKaLgB0owM-).lm-up.lm-closing {
     animation-name: lm-menu-rolldown !important;
 }
 
@@ -148,7 +148,7 @@
     to   { opacity: 1; transform: none; }
 }
 
-:is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE) > ._2iE-78WxX2Pj4GHbq7YJiA {
+:is(.OzdLja6bRd4-,.Ts7QPz3pNsA-) > .Rt1W3uXgXFk- {
     animation: lm-page-in 240ms ease-out backwards;
 }
 
@@ -159,11 +159,11 @@
 /* Rise the inner sections rather than AppDetailsOverviewPanel itself so no
    transient transform becomes a containing block for RightControls pinned to
    InnerContainer's top-left corner. */
-._27RcNu8aXKBpYkHcNNrt-X .OhSdLYuggDtBcWjYP0j_9,
-._1U7LKpx70kEsz3jJwAFOi- ._2zxzStp5qY5M1evOm8keES,
-._1U7LKpx70kEsz3jJwAFOi- ._1YbtIWcfkQJOysLXQbwzRf,
-._1U7LKpx70kEsz3jJwAFOi- .z8GYwNt_nbBZrf7OVjs-s,
-._3-V8vjmrwuJM6Ws3tsjFJj {
+.e7kJUePEtDg- .HXrEg6CEJKI-,
+.xs-pwV5Sklo- ._1U-YrJoaZK4-,
+.xs-pwV5Sklo- .r-2mVh4ikSM-,
+.xs-pwV5Sklo- ._9qK8flCJvd4-,
+.dK5e9X-GnA8- {
     animation: var(--lm-page-rise);
 }
 
@@ -194,7 +194,7 @@ html.MillenniumWindow_GameProperties .DialogContent_InnerWidth > .DialogBody > *
 }
 
 /* the hero only (not its hidden blur layers); starts when it has loaded */
-.tXlLvuTxOVL1w3aVPX4bm ._1IX7FPSY9Jb82KhBVBSkZa > .QlR9EFwTdUNm_J5vx54_Z {
+.OyGUXCyow0Y- .rzNYjeGJ-u8- > ._1SO3fzpXZMg- {
     animation: lm-hero-in 600ms cubic-bezier(0.25, 0.7, 0.25, 1) backwards;
 }
 
@@ -219,21 +219,21 @@ html.MillenniumWindow_GameProperties .DialogContent_InnerWidth > .DialogBody > *
     .lm-cap-in,
     .lm-row-up,
     .lm-row-in,
-    :is(._1DLmEVjfX3d7Ec8CW7vJnt,._2Nq6ov7A1hGcHXVOXNt_OE) > ._2iE-78WxX2Pj4GHbq7YJiA,
-    ._27RcNu8aXKBpYkHcNNrt-X .OhSdLYuggDtBcWjYP0j_9,
-    ._1U7LKpx70kEsz3jJwAFOi- ._2zxzStp5qY5M1evOm8keES,
-    ._1U7LKpx70kEsz3jJwAFOi- ._1YbtIWcfkQJOysLXQbwzRf,
-    ._1U7LKpx70kEsz3jJwAFOi- .z8GYwNt_nbBZrf7OVjs-s,
-    ._3-V8vjmrwuJM6Ws3tsjFJj,
-    .tXlLvuTxOVL1w3aVPX4bm ._1IX7FPSY9Jb82KhBVBSkZa > .QlR9EFwTdUNm_J5vx54_Z,
+    :is(.OzdLja6bRd4-,.Ts7QPz3pNsA-) > .Rt1W3uXgXFk-,
+    .e7kJUePEtDg- .HXrEg6CEJKI-,
+    .xs-pwV5Sklo- ._1U-YrJoaZK4-,
+    .xs-pwV5Sklo- .r-2mVh4ikSM-,
+    .xs-pwV5Sklo- ._9qK8flCJvd4-,
+    .dK5e9X-GnA8-,
+    .OyGUXCyow0Y- .rzNYjeGJ-u8- > ._1SO3fzpXZMg-,
     html.MillenniumWindow_Settings .DialogContent_InnerWidth > .DialogBody > *,
     html.MillenniumWindow_GameProperties .DialogContent_InnerWidth > .DialogBody > *,
     .FullModalOverlay .ModalOverlayBackground,
     .FullModalOverlay .ModalPosition_Content,
     .lm-morph.open,
     .lm-morph.open .lm-first .lm-morph-item,
-    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready,
-    :is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai).ready :is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L),
+    :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready,
+    :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready :is(._76JQCA2LSJ0-,.O19fZ13-A5w-),
     .DialogMenuPosition.ready {
         animation: none !important;
     }

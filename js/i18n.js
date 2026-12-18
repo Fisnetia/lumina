@@ -89,9 +89,9 @@
     // picker description identifies our settings page.
     const SIGNATURES = [["Backdrop", "Blur"], ["Opacity", "Corner radius"], ["Menu animation", "Smooth scrolling"]];
     const COLOR_SIGS = ["Selection, progress bars and the aurora.", "选中项、进度条与极光背景的颜色"];
-    const FIELD_SEL = ".eKmEXJCm_lgme24Fp_HWt";
-    const MENU_SEL = ":is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai), ._30wJO3MC4x-I1OWpy1TAeE";
-    const ITEM_SEL = ":is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L), ._2oAiZidGyUxL-hfupFDQ2m";
+    const FIELD_SEL = ".kwxrGJQL5-4-";
+    const MENU_SEL = ":is(.JFSzUCtMXFw-,.tWKaLgB0owM-), .AWM2T-sfNd0-";
+    const ITEM_SEL = ":is(._76JQCA2LSJ0-,.O19fZ13-A5w-), .S7ceo4XABGY-";
     const onColorsTab = () => document.querySelector(".DialogDropDown_CurrentDisplay") &&
         [...document.querySelectorAll(`${FIELD_SEL}:not([data-condition])`)]
             .some(el => COLOR_SIGS.some(s => el.textContent.includes(s)));
@@ -115,8 +115,8 @@
         for (const row of document.querySelectorAll("[data-condition]")) {
             const key = row.getAttribute("data-condition");
             if (!LABELS[key]) continue;
-            swap(row.querySelector("._3jMlJm4PQCA8SfNlUR99Fo"), LABELS);
-            const desc = row.querySelector("._1W1to_azoBRG95oNAFpf9Q");
+            swap(row.querySelector(".ApdBYSq-TZo-"), LABELS);
+            const desc = row.querySelector("._7IQ7dO6JJsQ-");
             const node = desc && [...desc.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim());
             if (node && DESCRIPTIONS[key] && node.nodeValue !== DESCRIPTIONS[key]) node.nodeValue = DESCRIPTIONS[key];
             const shown = row.querySelector(".DialogDropDown_CurrentDisplay");
@@ -149,7 +149,7 @@
 
     // Translate synchronously in the MutationObserver microtask (before paint)
     // so settings rows and dropdowns never flash English or jump after render.
-    const SKIP_SEL = ".lm-gallery, .HruWVPwIDh2FFOOH7OiSs";
+    const SKIP_SEL = ".lm-gallery, .Zq-h9GbGs8Y-";
     const isIgnoredTarget = (t) => {
         const el = t && (t.nodeType === 1 ? t : t.parentElement);
         return !!(el && el.closest(SKIP_SEL));

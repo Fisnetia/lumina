@@ -16,14 +16,14 @@
     window.__lmSmoothScroll = true;
 
     const LIST = ".ReactVirtualized__Grid.ReactVirtualized__List";
-    const RIGHT_PANE = ":is(._1PY8F7ZGiEdmM7634_AnUK,._2Dd4T78PcCTUVgOtDGFY5j)";
+    const RIGHT_PANE = ":is(.YohatNk4kL4-,._5vCM-W9orgY-)";
     const RIGHT_SCROLLER = [
-        "._2l416KfEtI4CL0mCUEmOBw",
-        "._2AUVZlzQq67qe3yhLZsPPB",
-        ":is(._2sNr7PFYcJZWNkEMCDVVPR,._198BXmMkKpjGgrrvy8rZLr,._2qxDrjso_tFWZycH3i0lve)",
-        ".u1xD3KJEgksF_J_5TLZzO",
-        "._3QiLME_kg4Up_n8S_zibeh",
-        "._1ugNiylO2vKXhirsGocAxa",
+        ".shMQ9aPAAXY-",
+        ".td8i5i5b0Hw-",
+        ":is(.rOIqmU9Ripo-,.ZgWB4b-NxaM-,.CRYUjV9dgXQ-)",
+        ".v-FPNUwrkrc-",
+        ".zkgtVT8rcpY-",
+        ".PROq4LY5wsU-",
     ].join(",");
     const LINE = 40;          // px per line, for deltaMode 1
     const MIN_SPEED = 0.15;   // px per ms: the glide's slowest pace near the end

@@ -9,9 +9,9 @@
     window.__lmRareRim = true;
     if (!document.documentElement.classList.contains("MillenniumWindow_MainSteamWindow")) return;
 
-    const OVERLAY = ".HruWVPwIDh2FFOOH7OiSs";
-    const ROW = ".ZjLfk-YYYg2BeAX0wJt3k._2OpYdvVAE8DxeSJHcI5cd4";
-    const UNLOCKED = ":is(._1R1QQtfmrxNkfIGlKSdDqG,._2HUbCbZUn27MliiC8gRxGB)";
+    const OVERLAY = ".Zq-h9GbGs8Y-";
+    const ROW = ".FG2fskqwjdY-.ODmwUEnvJHM-";
+    const UNLOCKED = ":is(.BBTroHQoCyM-,.pZot2CAG0rQ-)";
 
     const layers = () => ["lm-rare-line", "lm-rare-band"].map(name => {
         const layer = document.createElement("span");

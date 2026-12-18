@@ -12,10 +12,10 @@
 
     let timer = 0;
 
-    const POPUP = "._14wqdluDeDnnEcg3OSLEmd";
-    const MENU = ":is(.PP7LM0Ow1K5qkR8WElLpt,._2LigNhjmULtkRCXW5237ai)";
-    const CONTENTS = ":is(._2EstNjFIIZm_WUSKm5Wt7n,.oZw50c4oJ6-r0HP8UWv25)";
-    const ITEM = ":is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L)";
+    const POPUP = "._75X6HzwBhoc-";
+    const MENU = ":is(.JFSzUCtMXFw-,.tWKaLgB0owM-)";
+    const CONTENTS = ":is(.n2n5yuvfD-s-,.OFr-eEHnljA-)";
+    const ITEM = ":is(._76JQCA2LSJ0-,.O19fZ13-A5w-)";
     const isPopup = () => document.documentElement.matches(POPUP);
 
     const findMenu = () => isPopup() ? document.querySelector(MENU) : null;
@@ -182,7 +182,7 @@
     };
 
     if (document.documentElement.classList.contains("MillenniumWindow_MainSteamWindow")) {
-        installToggleGuard("._2foCkpRXhqq0UGVE50BWqj", () => {
+        installToggleGuard(".HlivdmRReCw-", () => {
             try {
                 const pm = getPopupManager();
                 return !!pm && [...pm.GetPopups()].some(p =>

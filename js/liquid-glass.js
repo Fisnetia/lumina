@@ -188,17 +188,17 @@
     };
 
     const panes = [
-        pane({ selector: "._3x1HklzyDs4TEjACrRO2tB", id: "lm-liquid", ready: "lm-liquid-ready",
+        pane({ selector: ".jsz9DAW75D8-", id: "lm-liquid", ready: "lm-liquid-ready",
                reach: 0.92, skip: () => html.classList.contains("lm-gl-panes") }),   // 46px at 50%
         pane({ selector: ".lm-morph.lm-morph-inpage", id: "lm-liquid-menu", ready: "lm-liquid-menu-ready",
                reach: 0.56 }),    // 28px at 50%
         // title bar capsules (32px); bottom bar capsules stay frosted CSS glass
         // because they float over scrolling library and achievements pages
-        ...[["._39oUCO1OuizVPwcnnv88no > ._3s0lkohH8wU2do0K1il28Y", "menus", true],
-            ["._3Z3ohQ8-1NKnCZkbS6fvy", "nav", true],
-            ["._39oUCO1OuizVPwcnnv88no > ._1-9sir4j_KQiMqdkZjQN0u", "controls", true],
+        ...[[".oLRWSnXHl10- > .wea-05Lcymo-", "menus", true],
+            [".AvYYV-KXj-0-", "nav", true],
+            [".oLRWSnXHl10- > .vhl-71y9Fbg-", "controls", true],
             [".title-bar-actions", "window", true],
-            ["._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K", "url", true]].map(([selector, name, disperse]) =>
+            [".AG1LMhd36Ls- ._2qaCGzBcyVI-", "url", true]].map(([selector, name, disperse]) =>
             pane({ selector, id: `lm-liquid-${name}`, ready: `lm-liquid-${name}-ready`,
                    reach: 0.24, disperse })),   // 12px at 50%
     ];

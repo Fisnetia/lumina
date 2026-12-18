@@ -5,11 +5,11 @@
     --lm-backdrop-mode: wallpaper;
 }
 
-._3mz8wQ6Q44B8P7pzPP4Iyw::before,
+.sVA9AvgOey4-::before,
 html.friendsui-container body::before,
 html.MillenniumWindow_Settings body::before,
 html.ModalDialogPopup body::before,
-._3NH9aXAeVjt_j6_vKppevN::before {
+.sSIOLcAFl2k-::before {
     background-image:
         linear-gradient(
             color-mix(in srgb, rgb(6, 8, 14) var(--lm-wall-dim, 18%), transparent),
@@ -83,12 +83,12 @@ html.lm-web body::before {
 /* While WebGL draws the backdrop, the video and scene layers stay under its
    canvas, unblurred, so they keep decoding and getting mouse moves. The video
    is 1x1: it still decodes at full size, without a second full-screen layer. */
-html.lm-gl-wall ._3mz8wQ6Q44B8P7pzPP4Iyw::before {
+html.lm-gl-wall .sVA9AvgOey4-::before {
     visibility: hidden !important;
     filter: none !important;
 }
 
-html.lm-gl-wall ._3mz8wQ6Q44B8P7pzPP4Iyw > .lm-video-layer {
+html.lm-gl-wall .sVA9AvgOey4- > .lm-video-layer {
     inset: auto !important;
     top: 0 !important;
     left: 0 !important;
@@ -99,7 +99,7 @@ html.lm-gl-wall ._3mz8wQ6Q44B8P7pzPP4Iyw > .lm-video-layer {
     filter: none !important;
 }
 
-html.lm-gl-wall ._3mz8wQ6Q44B8P7pzPP4Iyw > .lm-scene-layer {
+html.lm-gl-wall .sVA9AvgOey4- > .lm-scene-layer {
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;

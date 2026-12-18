@@ -60,9 +60,9 @@
      * - bar: "Steam Root Menu" etc. (title bar), open on click; while one is
      *   open, hovering another switches to it
      * - click: "Account Menu", open on click */
-    const SUPERNAV = "._7AlhCx3XGzBeIrQaCneUD";
-    const WRAPPERS = `${SUPERNAV}, ._2UyOBeiSdBayaFdRa39N2O, ._2Lu3d-5qLmW4i19ysTt2jT`;
-    const MENU_ITEM = ":is(._1n7Wloe5jZ6fSuvV18NNWI,._34o03-8cUc3fQX1u650c0L)";
+    const SUPERNAV = "._9i6wly5eFP8-";
+    const WRAPPERS = `${SUPERNAV}, .ytSNyYnMij4-, .S6nGVtyaaOo-`;
+    const MENU_ITEM = ":is(._76JQCA2LSJ0-,.O19fZ13-A5w-)";
     const kindOf = (title) => /Supernav$/.test(title) ? "nav" : /Root Menu$/.test(title) ? "bar" : "click";
 
     // The popup's title and menuItems from the wrapper's React props; null if not one of ours.
@@ -160,7 +160,7 @@
 
     // [{ item: Element } | { separator: true }] in menu order
     const entries = (title, wrapper) => {
-        const w = popupWindow(title), box = w && w.document.querySelector(":is(._2EstNjFIIZm_WUSKm5Wt7n,.oZw50c4oJ6-r0HP8UWv25)");
+        const w = popupWindow(title), box = w && w.document.querySelector(":is(.n2n5yuvfD-s-,.OFr-eEHnljA-)");
         if (!box) return wrapper && kindOf(title) === "nav" ? entriesFromProps(wrapper) : [];
         const list = [...box.querySelectorAll(`${MENU_ITEM}, [class*='Separator']`)]
             .filter(el => el.matches(MENU_ITEM) || !el.closest(MENU_ITEM))
@@ -234,7 +234,7 @@
     // Embedded web view (Store, Community) under the panel area? Only the view
     // itself counts: its wrapper also holds the URL bar, which stays shown
     // over library pages with the Always URL bar setting.
-    const visibleWebViews = () => [...document.querySelectorAll("._29p1jfvZ-VdlXK24_7UGsK")]
+    const visibleWebViews = () => [...document.querySelectorAll(".oQXl-179fS8-")]
         .map(el => el.getBoundingClientRect())
         .filter(r => r.width > 0 && r.height > 0);
     const overWebView = (views, rect) => views.some(r =>
@@ -530,7 +530,7 @@
     // gets its leave, since the handlers below hold back mouseout; send one.
     let synthetic = false;
     const closeNative = (except) => {
-        document.querySelectorAll(`${SUPERNAV}._3rgV8pPmQvZC-01x9l-q-N`).forEach(w => {
+        document.querySelectorAll(`${SUPERNAV}._--XFGHAJq5c-`).forEach(w => {
             if (w === except) return;   // still hovered: a deliberate fallback
             synthetic = true;
             try { w.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, cancelable: true, relatedTarget: null })); }

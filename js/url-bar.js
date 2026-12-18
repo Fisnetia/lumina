@@ -61,13 +61,13 @@
     // pointer leaves the window: a leave is sent as the mouseout and
     // pointerout React listens to.
     const dismissTooltips = (bar) => {
-        for (const el of bar.querySelectorAll("._3izqEKa-zuPIrUDSm1bRvf")) {
+        for (const el of bar.querySelectorAll(".eOiy3VS-dTs-")) {
             el.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, relatedTarget: document.body }));
             el.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, relatedTarget: document.body }));
         }
     };
     const rewrite = (bar) => {
-        const url = bar.querySelector(".MZPxEZcxAGtPDf1NYtouS");
+        const url = bar.querySelector(".Sp7UnemH-R4-");
         if (!url) return;
         const path = steamPath(url.textContent);
         if (path) {
@@ -98,7 +98,7 @@
         dismissTooltips(bar);
         bar.addEventListener("click", (e) => {
             const path = bar.dataset.lmSteamPath;
-            if (path && e.target.closest("._2m_orETo6AghzAnc0sISCt")) {
+            if (path && e.target.closest(".g3QfAAQoQkU-")) {
                 setTimeout(() => navigator.clipboard.writeText(path).catch(() => {}), 0);
             }
         });
@@ -144,7 +144,7 @@
         btn.addEventListener("click", (e) => {
             e.stopPropagation();
             if (input) { close(); return; }
-            const url = bar.querySelector(".MZPxEZcxAGtPDf1NYtouS");
+            const url = bar.querySelector(".Sp7UnemH-R4-");
             input = document.createElement("input");
             input.className = "lm-url-input";
             input.spellcheck = false;
@@ -170,8 +170,8 @@
     // cleared here with the name Steam expects: when its animation ends, or
     // one animation length after it first appears, since each remount
     // restarts it.
-    const CONFIRM = "._3cXgxM5dBuTxGOOYw0lxsP";
-    const CONFIRM_ANIM = "._3nfC3h6b3ggmMPL1nP37YZ".replace(/^\./, "");
+    const CONFIRM = ".LkpiY6lySGY-";
+    const CONFIRM_ANIM = ".WLXbxL0Z4RA-".replace(/^\./, "");
     const toast = () => document.body && document.body.querySelector(`:scope > ${CONFIRM}`);
     const dismiss = () => {
         const el = toast();
@@ -194,14 +194,14 @@
     }).observe(document.body, { childList: true });
 
     // web views mount their URL bar lazily
-    const scan = () => document.querySelectorAll(".UkR3sY319PuaUNuUWks2K:not([data-lm-url])").forEach((bar) => {
+    const scan = () => document.querySelectorAll("._2qaCGzBcyVI-:not([data-lm-url])").forEach((bar) => {
         watchAddress(bar);
         addEdit(bar);
         hook(bar);
     });
     scan();
     document.addEventListener("mouseleave", () => {
-        document.querySelectorAll(".UkR3sY319PuaUNuUWks2K").forEach(dismissTooltips);
+        document.querySelectorAll("._2qaCGzBcyVI-").forEach(dismissTooltips);
     });
     setInterval(() => { if (!document.hidden) scan(); }, 1000);
 })();

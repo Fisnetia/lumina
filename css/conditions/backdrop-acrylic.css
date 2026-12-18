@@ -7,7 +7,7 @@
 
 html,
 body,
-html ._3mz8wQ6Q44B8P7pzPP4Iyw,
+html .sVA9AvgOey4-,
 html.friendsui-container.friendsui-container,
 html.friendsui-container.friendsui-container body,
 html.MillenniumWindow_Settings.MillenniumWindow_Settings,
@@ -15,7 +15,7 @@ html.MillenniumWindow_Settings.MillenniumWindow_Settings body {
     background: transparent !important;
 }
 
-html ._3mz8wQ6Q44B8P7pzPP4Iyw::before,
+html .sVA9AvgOey4-::before,
 html.friendsui-container.friendsui-container body::before,
 html.MillenniumWindow_Settings.MillenniumWindow_Settings body::before {
     display: none !important;

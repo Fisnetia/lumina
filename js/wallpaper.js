@@ -18,7 +18,7 @@
     window.__lmWallpaper = true;
 
     const html = document.documentElement;
-    if (html.matches("._14wqdluDeDnnEcg3OSLEmd, .HoverPopup")) return;
+    if (html.matches("._75X6HzwBhoc-, .HoverPopup")) return;
 
     const DB = "lumina", STORE = "kv";
     const MAX_SIDE = 2560, QUALITY = 0.88, POSTER_SIDE = 1280;
@@ -33,8 +33,8 @@
     const FRAME_SIDE = 1280, FRAME_DELAY = 2500;
     const CONDITION = "Backdrop";
     const PLUGIN = "lumina-extended";
-    const FRAME = "._3mz8wQ6Q44B8P7pzPP4Iyw";
-    const INGAME_SEL = "._3yD46y5pd3zOGR7CzKs0mC.ingame, ._3yD46y5pd3zOGR7CzKs0mC .avatarHolder.ingame";
+    const FRAME = ".sVA9AvgOey4-";
+    const INGAME_SEL = ".VqBHOVNze5M-.ingame, .VqBHOVNze5M- .avatarHolder.ingame";
     const isMain = html.classList.contains("MillenniumWindow_MainSteamWindow");
     const isFriends = html.classList.contains("friendsui-container");
     const canVideo = isMain || isFriends;
@@ -1231,7 +1231,7 @@
         if (settingsRaf) return;
         settingsRaf = requestAnimationFrame(() => { settingsRaf = 0; syncSettings(); });
     };
-    const SKIP_SEL = ".lm-gallery, .HruWVPwIDh2FFOOH7OiSs";
+    const SKIP_SEL = ".lm-gallery, .Zq-h9GbGs8Y-";
     const isIgnoredTarget = (t) => {
         const el = t && (t.nodeType === 1 ? t : t.parentElement);
         return !!(el && el.closest(SKIP_SEL));

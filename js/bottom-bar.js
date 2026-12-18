@@ -17,10 +17,10 @@
     const html = document.documentElement;
     if (!html.classList.contains("MillenniumWindow_MainSteamWindow")) return;
 
-    const CAPSULES = ["._2foCkpRXhqq0UGVE50BWqj", "._2EQ7ghgqIdjKv9jsQC0Zq9",
-        "._1TdaAqMFadi0UTqilrkelR"];
-    const FRAME = "._1rDh5rXSFZJOqCa4UpnI4z";
-    const WEB = `${FRAME} > ._1bGewp3tfzqAF6fVTFFUOz`;
+    const CAPSULES = [".HlivdmRReCw-", ".sefPSwJDinI-",
+        ".h6ztqgqtW-M-"];
+    const FRAME = ".XE0-5ReyAJc-";
+    const WEB = `${FRAME} > .AG1LMhd36Ls-`;
     const DURATION = 420, EASING = "cubic-bezier(0.25, 0.7, 0.25, 1)";
 
     // the web view stays mounted, hidden by an inline display: none
