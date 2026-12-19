@@ -8,7 +8,8 @@
     window.__lmLoginAnim = true;
 
     const html = document.documentElement;
-    if (html.matches(".MillenniumWindow_MainSteamWindow, .friendsui-container, ._75X6HzwBhoc-, .HoverPopup, .MillenniumWindow_Settings")) return;
+    if (/(^|\.)(steampowered|steamcommunity)\.com$/.test(location.hostname)) return;
+    if (html.matches(".MillenniumWindow_MainSteamWindow, .friendsui-container, ._75X6HzwBhoc-, .HoverPopup, .MillenniumWindow_Settings, .ModalDialogPopup")) return;
 
     const CONTAINER = ".ALIKoeQQuBs-";
     const STATUS = "._66wxc2vLW9A-";
