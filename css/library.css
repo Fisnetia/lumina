@@ -1479,6 +1479,12 @@ html.lm-web-bar .AV-m4-pcR3c- {
     transform: translateY(-1px);
 }
 
+.PROq4LY5wsU- .JrWOCrOivs0-.lm-dl-drag-card {
+    max-width: none !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease,
+        width 240ms cubic-bezier(0.22, 1, 0.36, 1), translate 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 .PROq4LY5wsU- ._2uZJoGBh67w- {
     gap: 14px;
     align-items: center;
