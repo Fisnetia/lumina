@@ -33,6 +33,12 @@ html.friendsui-container.HoverPopup body::before {
     display: none;
 }
 
+/* Keep in-window menus (e.g. the reaction picker) fixed to the viewport so
+   auto-focusing a menu extending past the bottom does not scroll the chat view. */
+html.friendsui-container:not(._75X6HzwBhoc-):not(.HoverPopup) .vBujnFG7jC4- {
+    position: fixed !important;
+}
+
 .singleWindowFocusBar,
 .statusHeaderGlow,
 .FriendListInsetShadowTop,
@@ -3120,7 +3126,7 @@ html.ChatPopup .chatDialogs {
 
 /* reactions under a message: glass chips, in the accent color where I took
    part (Steam marks those only by the inline border color) */
-.chatHistory .fQfksCn--ms- {
+.chatHistory .POjB4BNwZq0- {
     gap: 5px;
     margin: 3px 0 2px;
 }
@@ -3161,7 +3167,7 @@ html.ChatPopup .chatDialogs {
     color: var(--lm-text);
 }
 
-.chatHistory .fQfksCn--ms- > .NGsh1AjXLo4- {
+.chatHistory .POjB4BNwZq0- > .NGsh1AjXLo4- {
     box-sizing: border-box;
     width: 24px;
     height: 24px;
@@ -3173,7 +3179,7 @@ html.ChatPopup .chatDialogs {
     transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-.chatHistory .fQfksCn--ms- > .NGsh1AjXLo4-:hover {
+.chatHistory .POjB4BNwZq0- > .NGsh1AjXLo4-:hover {
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
 }
