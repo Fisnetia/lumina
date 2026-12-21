@@ -32,7 +32,7 @@
     const CONTENT_FRAME = ".XE0-5ReyAJc-";
     const LOCAL_CONTENT = ".HlxcAb-IEBU-";
     const WEB_WRAPPER = `${CONTENT_FRAME} > .AG1LMhd36Ls-`;
-    const LOGIN = ".sSIOLcAFl2k-";
+    const LOGIN = ":is(.lm-unmapped-Login,.nDeyaiwwOlE-)";
     const LEFT_PANE = ".jsz9DAW75D8-";
     const RIGHT_PANE = ":is(.YohatNk4kL4-,._5vCM-W9orgY-)";
     const INGAME_SEL = ".VqBHOVNze5M-.ingame, .VqBHOVNze5M- .avatarHolder.ingame";
