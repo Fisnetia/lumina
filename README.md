@@ -4,7 +4,7 @@ A theme for the Steam desktop client, built on [Millennium](https://steambrew.ap
 
 [中文](https://github.com/Fisnetia/lumina/blob/main/README.zh-CN.md)
 
-![Lumina](.github/cover.webp)
+![Lumina](https://raw.githubusercontent.com/Fisnetia/lumina/assets/cover.webp)
 
 ## Installation
 

@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-![Lumina](.github/cover.webp)
+![Lumina](https://raw.githubusercontent.com/Fisnetia/lumina/assets/cover.webp)
 
 ## 安装
 

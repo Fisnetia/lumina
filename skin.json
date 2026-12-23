@@ -6,8 +6,8 @@
     "repo_name": "lumina"
   },
   "description": "Translucent glass over a living backdrop: aurora, pictures, videos, or Wallpaper Engine scenes and web wallpapers.",
-  "header_image": "https://raw.githubusercontent.com/Fisnetia/lumina/main/.github/cover.webp",
-  "splash_image": "https://raw.githubusercontent.com/Fisnetia/lumina/main/.github/cover.webp",
+  "header_image": "https://raw.githubusercontent.com/Fisnetia/lumina/assets/cover.webp",
+  "splash_image": "https://raw.githubusercontent.com/Fisnetia/lumina/assets/cover.webp",
   "version": "1.2.6",
   "tags": [
     "Dark",
