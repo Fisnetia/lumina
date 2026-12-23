@@ -12,8 +12,15 @@
 
 ## 插件
 
-可选插件 Lumina Extended 可直接读取 Wallpaper Engine 壁纸库、在商店和社区页面后显示壁纸，并启用 Windows 桌面亚克力。从 [Releases](https://github.com/Fisnetia/lumina/releases) 下载后解压到 `Steam\millennium\plugins`，再在 Millennium 设置的“插件”中启用。
+可选插件 **Lumina Extended** 提供以下功能：
+
+- **直连 Wallpaper Engine 壁纸库**：原地读取壁纸，免复制文件、免每次重选文件夹（支持网页壁纸），并支持刷新壁纸库与快捷打开所在文件夹。
+- **商店 / 社区背景**：在网页视图后显示当前壁纸，并根据壁纸亮度自动调节遮罩深浅以保证文字可读。
+- **Windows 桌面亚克力**：启用系统 DWM 模糊 / 亚克力（无需再安装 dwmx 插件），*强模糊*模式下底色跟随主题的玻璃着色。
+- **状态与恢复**：在壁纸设置卡显示插件版本与壁纸库状态，文件服务异常停止时支持自动恢复与重试。
+
+插件仅在有更新时独立发版：从[最新插件 Release](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0) 下载 `lumina-extended-*.zip`，解压到 `Steam\millennium\plugins`，再在 Millennium 设置的“插件”中启用。
 
 ---
 
-与 Valve、Steam、Wallpaper Engine 无关联。默认壁纸为第三方插画。Scene 由 [webwallgl](https://github.com/oneincase/webwallgl)（MIT）渲染。
+与 Valve、Steam、Wallpaper Engine 无关联。默认壁纸为第三方插画 by [蝶天希](https://www.pixiv.net/users/13526406)。Scene 由 [webwallgl](https://github.com/oneincase/webwallgl)（MIT）渲染。
