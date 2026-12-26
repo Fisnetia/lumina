@@ -609,6 +609,10 @@ html .VqBHOVNze5M- .avatarHolder .avatarStatus.avatarStatus {
 }
 
 ._3xhtNXCYjsk- {
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0;
+    align-items: center;
     background: var(--lm-panel-soft) !important;
     border: 1px solid var(--lm-border);
     border-radius: var(--lm-r-sm) !important;
@@ -628,23 +632,263 @@ html .VqBHOVNze5M- .avatarHolder .avatarStatus.avatarStatus {
     background: var(--lm-selected) !important;
 }
 
+/* Collections button beside Home */
+.B9s47JCLQwQ-.Vr1UZJgB-Oc- {
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    background: var(--lm-panel-soft) !important;
+    border: 1px solid var(--lm-border) !important;
+    border-radius: var(--lm-r-sm) !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.B9s47JCLQwQ-.Vr1UZJgB-Oc-:hover {
+    background: var(--lm-hover) !important;
+    border-color: var(--lm-border-strong) !important;
+}
+
+.B9s47JCLQwQ-.Vr1UZJgB-Oc-.BEV02P-kgMM- {
+    background: var(--lm-selected) !important;
+    border-color: color-mix(in srgb, var(--lm-a) 50%, transparent) !important;
+}
+
+.WSMokySCNX8- {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    gap: 3px;
+    grid-template-rows: repeat(2, 6px);
+    grid-template-columns: repeat(2, 6px);
+    place-content: center;
+}
+
+.WSMokySCNX8- .BMkCriv0PH4- {
+    border-radius: 2px;
+    background: var(--lm-text-dim) !important;
+    transition: background-color 0.14s ease;
+}
+
+.B9s47JCLQwQ-.Vr1UZJgB-Oc-:hover .BMkCriv0PH4- {
+    background: #fff !important;
+}
+
+.B9s47JCLQwQ-.Vr1UZJgB-Oc-.BEV02P-kgMM- .BMkCriv0PH4- {
+    background: color-mix(in srgb, var(--lm-a) 82%, #fff) !important;
+}
+
 /* filter row */
+._74kpZ34FrZw- {
+    padding-inline-end: 6px;
+}
+
 ._74kpZ34FrZw- .RcfQhG7l5pc- {
     background-color: var(--lm-panel-soft) !important;
     border: 1px solid var(--lm-border) !important;
     border-radius: var(--lm-r-sm) !important;
+    color: var(--lm-text-dim) !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 ._74kpZ34FrZw- .RcfQhG7l5pc-:hover {
     background-color: var(--lm-hover) !important;
+    border-color: var(--lm-border-strong) !important;
+    color: #fff !important;
+}
+
+/* scroll-to-top button beside the filter dropdown */
+.n7fIWmm1pdM- {
+    position: relative;
+}
+
+.n7fIWmm1pdM- .SVGIcon_Arrow {
+    background: var(--lm-panel-soft) !important;
+    border: 1px solid var(--lm-border) !important;
+    border-radius: var(--lm-r-sm) !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.n7fIWmm1pdM- .SVGIcon_Arrow polyline {
+    display: none;
+}
+
+.n7fIWmm1pdM-.hfDrOj1mFXU-::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    background-color: var(--lm-text-dim);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18.5V7.5'/%3E%3Cpath d='M6 11.5l4.4-4.2a2.3 2.3 0 0 1 3.2 0L18 11.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18.5V7.5'/%3E%3Cpath d='M6 11.5l4.4-4.2a2.3 2.3 0 0 1 3.2 0L18 11.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: background-color 0.14s ease;
+}
+
+.n7fIWmm1pdM-:hover .SVGIcon_Arrow {
+    background: var(--lm-hover) !important;
+    border-color: var(--lm-border-strong) !important;
+}
+
+.n7fIWmm1pdM-:hover::after {
+    background-color: #fff;
+}
+
+/* quick toggle icons (recent / ready to play) as a segmented glass pill */
+._74kpZ34FrZw- .TBGS58hoGt8- {
+    margin: 0 0 0 6px !important;
+    align-items: center;
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- {
+    box-sizing: border-box;
+    height: 32px;
+    padding: 2px;
+    gap: 2px;
+    background: var(--lm-panel-soft);
+    border: 1px solid var(--lm-border);
+    border-radius: var(--lm-r-sm);
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- {
+    width: 26px !important;
+    height: 26px !important;
+    margin: 0 !important;
+    border-radius: calc(var(--lm-r-sm) - 3px);
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- svg {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0;
+    border-radius: calc(var(--lm-r-sm) - 3px);
+    transform: none !important;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- .SVGIcon_SortBy .time {
+    transform-box: view-box;
+    transform-origin: 91.735px 128.014px;
+    transform: translate(36.265px, 0) scale(1.06);
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- .SVGIcon_ReadyToPlay :is(circle, path) {
+    transform-box: view-box;
+    transform-origin: -177.5px 520.5px;
+    transform: translate(0, 4px) scale(1.06);
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- .SVGIcon_ReadyToPlay path {
+    stroke: none !important;
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- svg :is(path, line, polyline, circle) {
+    stroke: var(--lm-text-dim);
+    transition: stroke 0.14s ease, fill 0.14s ease;
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- svg :is(path, line, polyline, circle):not([fill="none"]) {
+    fill: var(--lm-text-dim);
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s-:not(.b2N-TSWiyr4-):hover svg {
+    background: var(--lm-hover);
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s-:not(.b2N-TSWiyr4-):hover svg :is(path, line, polyline, circle) {
+    stroke: #fff;
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s-:not(.b2N-TSWiyr4-):hover svg :is(path, line, polyline, circle):not([fill="none"]) {
+    fill: #fff;
+}
+
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s-.b2N-TSWiyr4- {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* active state detected via Steam's icon color variable */
+._74kpZ34FrZw- .-yCjeuJalIE- ._7U251swWt7s- {
+    @container style(--library-filter-checkbox-icon-color: #09b9ff) or style(--library-filter-checkbox-icon-color: #a2e5ff) {
+        svg {
+            background: var(--lm-selected);
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 45%, transparent);
+        }
+
+        svg :is(path, line, polyline, circle) {
+            stroke: color-mix(in srgb, var(--lm-a) 82%, #fff) !important;
+        }
+
+        svg :is(path, line, polyline, circle):not([fill="none"]) {
+            fill: color-mix(in srgb, var(--lm-a) 82%, #fff) !important;
+        }
+    }
 }
 
 /* Search box */
 .jMO7czlJARs- {
     background-color: transparent !important;
+    gap: 6px;
+}
+
+.CZ3RkTDychM- {
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    background: var(--lm-panel-soft) !important;
+    border: 1px solid var(--lm-border) !important;
+    border-radius: var(--lm-r-sm) !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.CZ3RkTDychM- .IDNIJdmY7hk- {
+    min-width: 30px !important;
+    width: 30px;
+    border-radius: calc(var(--lm-r-sm) - 1px) !important;
+}
+
+.CZ3RkTDychM-:not(.oR82wsgRuD0-):hover {
+    background: var(--lm-hover) !important;
+    border-color: var(--lm-border-strong) !important;
+}
+
+.CZ3RkTDychM-.gKRmBtdu4II- {
+    border-radius: var(--lm-r-sm) !important;
+    background: var(--lm-selected) !important;
+    border-color: color-mix(in srgb, var(--lm-a) 50%, transparent) !important;
+}
+
+.CZ3RkTDychM-.oR82wsgRuD0- {
+    opacity: 0.4;
+    background: var(--lm-panel-soft) !important;
+}
+
+.CZ3RkTDychM- .IDNIJdmY7hk- svg {
+    width: 16px !important;
+    height: 16px !important;
+    margin-top: 0 !important;
+}
+
+.CZ3RkTDychM- .IDNIJdmY7hk- svg path {
+    fill: var(--lm-text-dim) !important;
+    transition: fill 0.14s ease;
+}
+
+.CZ3RkTDychM-:not(.oR82wsgRuD0-):hover .IDNIJdmY7hk- svg path {
+    fill: #fff !important;
+}
+
+.CZ3RkTDychM-.gKRmBtdu4II- .IDNIJdmY7hk- svg path {
+    fill: color-mix(in srgb, var(--lm-a) 82%, #fff) !important;
 }
 
 .S-tynbigxQA- .DialogTextInputBase {
+    box-sizing: border-box;
+    height: 32px;
     background-color: var(--lm-panel-soft) !important;
     border: 1px solid var(--lm-border) !important;
     border-radius: var(--lm-r-sm) !important;
@@ -657,13 +901,6 @@ html .VqBHOVNze5M- .avatarHolder .avatarStatus.avatarStatus {
 
 .S-tynbigxQA- .DialogTextInputBase:focus {
     border-color: color-mix(in srgb, var(--lm-a) 70%, transparent) !important;
-}
-
-.FUKKf8hvFls- {
-    background: var(--lm-menu-bg) !important;
-    border: 1px solid var(--lm-border-strong) !important;
-    border-radius: var(--lm-r) !important;
-    box-shadow: var(--lm-shadow) !important;
 }
 
 /* collection headers */
@@ -755,10 +992,6 @@ html .VqBHOVNze5M- .avatarHolder .avatarStatus.avatarStatus {
 /* the copy appears unshifted; slide it to match the row underneath */
 .m4Uw1LHj1yE-:not(.ODPRTCMa5g0-) > .UKRxXJKPRQ4- {
     animation: lm-row-shift 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes lm-overlay-in {
-    from { opacity: 0; }
 }
 
 @keyframes lm-row-shift {
@@ -1666,6 +1899,22 @@ html.lm-web-bar .AV-m4-pcR3c- {
     font-weight: 500;
 }
 
+/* game badge beneath a "What's new" card */
+.MT95s3XfSEU- {
+    --news-game-name-color: var(--lm-text-dim);
+    border-radius: 6px !important;
+    background-color: var(--lm-panel-soft) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border) !important;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.MT95s3XfSEU-:hover {
+    --news-game-name-color: #fff;
+    --news-game-icon-filter: brightness(1.12);
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong) !important;
+}
+
 /* radial gradient behind the grid views */
 ._8-d8yGXegFc-::after {
     background: none !important;
@@ -1688,45 +1937,23 @@ html.lm-web-bar .AV-m4-pcR3c- {
 /* ---- Advanced filter pane (opens from the game list's filter button) ---- */
 
 /* Nearly opaque: it opens inside the game list, so a backdrop blur can't
-   reach the right pane it covers. While it is open the button becomes a tab
-   joined to its top-left corner. */
+   reach the right pane it covers. */
 :root {
     --lm-filter-bg: color-mix(in srgb, var(--lm-t) 97%, transparent);
 }
 
 .FUKKf8hvFls- {
-    left: 100% !important;
+    left: auto !important;
+    inset-inline-start: 48px !important;
     background: var(--lm-filter-bg) !important;
     border: none !important;
-    border-radius: 0 calc(var(--lm-r) * 1.4) calc(var(--lm-r) * 1.4) calc(var(--lm-r) * 1.4) !important;
+    border-radius: calc(var(--lm-r) * 1.4) !important;
     box-shadow: var(--lm-shadow), inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
-}
-
-.CZ3RkTDychM-.gKRmBtdu4II- {
-    background: var(--lm-filter-bg) !important;
-    border-radius: var(--lm-r-sm) 0 0 var(--lm-r-sm) !important;
-    box-shadow:
-        inset 1px 0 0 var(--lm-border-strong),
-        inset 0 1px 0 var(--lm-border-strong),
-        inset 0 -1px 0 var(--lm-border-strong) !important;
 }
 
 /* Steam's grey piece between the button and the pane */
 .ANKP1tSFLB0-::before {
     display: none !important;
-}
-
-/* covers the pane's edge where the tab meets it */
-.CZ3RkTDychM-.gKRmBtdu4II-::after {
-    content: "";
-    position: absolute;
-    top: 1px;
-    bottom: 1px;
-    right: -2px;
-    width: 3px;
-    z-index: 21;
-    background: var(--lm-filter-bg);
-    pointer-events: none;
 }
 
 .FUKKf8hvFls- .MYcc8hqNR6Q- {
@@ -2034,6 +2261,36 @@ html.lm-web-bar .AV-m4-pcR3c- {
 
 .Lh7dHPO6x9M- ._9qK8flCJvd4- {
     display: none !important;
+}
+
+/* controller / VR requirement notice badge on the game page */
+.DV5pu4qeJ1o- {
+    box-sizing: border-box;
+    border: 1px solid var(--lm-border-strong) !important;
+    border-radius: var(--lm-r-sm) !important;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    backdrop-filter: blur(12px) saturate(1.3);
+}
+
+.ofxuggQxNBw- {
+    background: var(--lm-panel-strong) !important;
+    opacity: 1 !important;
+    color: var(--lm-text) !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.ywV0wAtoycg- {
+    height: 100% !important;
+    background: color-mix(in srgb, var(--lm-a) 52%, var(--lm-panel-strong)) !important;
+    border-inline-start: 1px solid var(--lm-border);
+    border-radius: 0 !important;
+}
+
+.h06yAdVo6cM- {
+    color: #fff !important;
 }
 
 /* Play / Install / Update / Stop: a tinted glass pill */
@@ -2864,6 +3121,11 @@ html.lm-web-bar .AV-m4-pcR3c- {
     border-radius: var(--lm-r) !important;
     box-shadow: var(--lm-sheen) !important;
     padding: 16px 20px !important;
+}
+
+._0QXPdJFkA68- .q4Z2slQyh-4-,
+._0QXPdJFkA68- .lr16tXpmDlY- {
+    border-radius: var(--lm-r) !important;
 }
 
 ._0QXPdJFkA68- .q4Z2slQyh-4- .F0eRwJLT4Nw- {

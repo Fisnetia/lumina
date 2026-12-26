@@ -562,20 +562,68 @@ html.MillenniumWindow_MainSteamWindow ._3jpwJsAoUYI- {
     backdrop-filter: blur(22px) saturate(1.4) !important;
 }
 
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) ._3jpwJsAoUYI- {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 40%), 96%), transparent) !important;
+    backdrop-filter: blur(24px) saturate(1.4) !important;
+}
+
 ._3jpwJsAoUYI- ._1ogKYNGwSuc- {
     border-radius: var(--lm-r-sm) !important;
     color: var(--lm-text) !important;
     transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-._3jpwJsAoUYI- ._1ogKYNGwSuc-[data-focused="true"] {
+._3jpwJsAoUYI- ._1ogKYNGwSuc-[data-focused="true"]:not([aria-disabled="true"]),
+._3jpwJsAoUYI- ._1ogKYNGwSuc-:hover:not([aria-disabled="true"]) {
     background: var(--lm-hover) !important;
     color: #fff !important;
 }
 
-._3jpwJsAoUYI- ._1ogKYNGwSuc-[data-selected="true"] {
+._3jpwJsAoUYI- ._1ogKYNGwSuc-[data-selected="true"]:not(:has([role="checkbox"])) {
     background: var(--lm-selected) !important;
     color: #fff !important;
+}
+
+._3jpwJsAoUYI- ._1ogKYNGwSuc-[data-selected="true"]:has([role="checkbox"]):not([data-focused="true"]):not(:hover) {
+    background: transparent !important;
+}
+
+._3jpwJsAoUYI- ._1ogKYNGwSuc-[aria-disabled="true"] {
+    opacity: 0.65;
+}
+
+/* design-system checkboxes (e.g. Notifications multi-select menus, Settings) */
+:is(html.MillenniumWindow_MainSteamWindow, html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .rSf9Bk02W2U- {
+    --icon-color: #fff;
+    --bg-default: rgba(255, 255, 255, 0.08);
+    --bg-focus: rgba(255, 255, 255, 0.14);
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .rSf9Bk02W2U- .iOKN2zGTVXQ- {
+    border-radius: 5px !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong) !important;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .rSf9Bk02W2U-[data-state="checked"] .iOKN2zGTVXQ-,
+:is(html.MillenniumWindow_MainSteamWindow, html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .rSf9Bk02W2U-[data-state="indeterminate"] .iOKN2zGTVXQ- {
+    background-color: var(--lm-selected) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 72%, transparent) !important;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .rSf9Bk02W2U-[data-state="checked"] .iOKN2zGTVXQ- svg,
+:is(html.MillenniumWindow_MainSteamWindow, html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .rSf9Bk02W2U-[data-state="indeterminate"] .iOKN2zGTVXQ- svg {
+    color: #fff !important;
+    stroke: #fff !important;
+}
+
+:is(html.MillenniumWindow_MainSteamWindow, html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .rSf9Bk02W2U-.W-krBS4he0U- .iOKN2zGTVXQ- {
+    opacity: 0.65;
 }
 
 ._3jpwJsAoUYI- [role="separator"] {
@@ -601,6 +649,18 @@ html.MillenniumWindow_MainSteamWindow ._3jpwJsAoUYI- {
     text-shadow: none;
 }
 
+/* an ancestor with opacity < 1 disables backdrop-filter; fade the tooltip itself */
+html.MillenniumWindow_MainSteamWindow .j-9OlMX1FS8-:has(
+    .sT2QLMTaLYc-,
+    .DfVfulWxy6w-,
+    .OxCNfwcporA-,
+    ._6EcAt68TpgY-,
+    .M7uVqMs0JHM-,
+    .usWbR5RpYUc-
+) {
+    transition: none !important;
+}
+
 html.MillenniumWindow_MainSteamWindow .sT2QLMTaLYc-,
 html.MillenniumWindow_MainSteamWindow .DfVfulWxy6w-,
 html.MillenniumWindow_MainSteamWindow .OxCNfwcporA-,
@@ -609,6 +669,11 @@ html.MillenniumWindow_MainSteamWindow .M7uVqMs0JHM-,
 html.MillenniumWindow_MainSteamWindow .usWbR5RpYUc- {
     background: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 26%), 100%), transparent) !important;
     backdrop-filter: blur(20px) saturate(1.4) !important;
+    animation: lm-overlay-in 0.16s ease-out both;
+}
+
+@keyframes lm-overlay-in {
+    from { opacity: 0; }
 }
 
 .sT2QLMTaLYc- {
@@ -1132,6 +1197,167 @@ html.MillenniumWindow_GameProperties ._1n5DLMJMFFE-:hover {
 :is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .DialogDropDown:not(.Disabled):hover .DialogDropDown_Arrow svg {
     fill: var(--lm-text) !important;
     color: var(--lm-text) !important;
+}
+
+/* design-system select triggers (Notifications: notify-via dropdowns) */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .SPBgilcrPoU-.WvP1Y18EUvo- {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    color: var(--lm-text) !important;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .SPBgilcrPoU-.WvP1Y18EUvo-:not(.Ln--Xddyrmk-):hover,
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .SPBgilcrPoU-.WvP1Y18EUvo-:focus-visible {
+    background: var(--lm-hover) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    outline: none !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .SPBgilcrPoU-.WvP1Y18EUvo- svg {
+    color: var(--lm-text-dim);
+    fill: currentColor;
+    transition: color 0.12s ease;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .SPBgilcrPoU-.WvP1Y18EUvo-:not(.Ln--Xddyrmk-):hover svg {
+    color: var(--lm-text);
+}
+
+/* Notifications section dividers and expandable rows */
+html.MillenniumWindow_Settings .yUSAn9-oC7w- {
+    border-bottom-color: var(--lm-border) !important;
+}
+
+html.MillenniumWindow_Settings .u2NdHEkazRw- {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+}
+
+html.MillenniumWindow_Settings .EWmULq-aGnw- {
+    background: var(--lm-panel-strong) !important;
+    border-radius: 0 0 var(--lm-r-sm) var(--lm-r-sm) !important;
+    box-shadow: inset 0 1px 0 var(--lm-border) !important;
+}
+
+/* Checkboxes in Settings, Game Properties, and modal dialogs */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .DialogCheckbox {
+    border-radius: 5px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong) !important;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .DialogCheckbox_Container:hover .DialogCheckbox:not(.Disabled),
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .DialogCheckbox:hover:not(.Disabled),
+html.MillenniumWindow_Settings .lKEFAr8Gjoc-:hover .qpvu2cGFiSY- .DialogCheckbox:not(.Active):not(.Disabled) {
+    background: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .DialogCheckbox.Active,
+html.MillenniumWindow_Settings .lKEFAr8Gjoc-:hover .qpvu2cGFiSY- .DialogCheckbox.Active:not(.Disabled) {
+    background: var(--lm-selected) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 72%, transparent) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .DialogCheckbox.Active .SVGIcon_DialogCheck path {
+    stroke: #fff !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties, html.ModalDialogPopup) .DialogCheckbox.Active .SVGIcon_DialogCheck path[filter] {
+    opacity: 0 !important;
+}
+
+/* Storage settings: drive menu, overflow button, sort control, rows, action bar */
+html.MillenniumWindow_Settings .z0k0gBV8FBA- {
+    border-radius: var(--lm-r-sm) !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html.MillenniumWindow_Settings .z0k0gBV8FBA-:hover,
+html.MillenniumWindow_Settings .z0k0gBV8FBA-:focus {
+    background: var(--lm-hover) !important;
+}
+
+html.MillenniumWindow_Settings .TTZ9NSR4SCU- {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    color: var(--lm-text) !important;
+    transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+html.MillenniumWindow_Settings .TTZ9NSR4SCU-:hover,
+html.MillenniumWindow_Settings .TTZ9NSR4SCU-:focus {
+    background: var(--lm-hover) !important;
+    color: #fff !important;
+}
+
+html.MillenniumWindow_Settings ._0SOMaIEiKzM- {
+    padding: 4px 10px !important;
+    border-radius: var(--lm-r-sm) !important;
+    background: var(--lm-panel-soft) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border), var(--lm-sheen) !important;
+    color: var(--lm-text) !important;
+    font-size: 13px !important;
+    transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+html.MillenniumWindow_Settings ._0SOMaIEiKzM-:hover,
+html.MillenniumWindow_Settings ._0SOMaIEiKzM-:active,
+html.MillenniumWindow_Settings ._0SOMaIEiKzM-:focus {
+    padding: 4px 10px !important;
+    background: var(--lm-hover) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border-strong), var(--lm-sheen) !important;
+    color: #fff !important;
+}
+
+html.MillenniumWindow_Settings ._1-MOzqQXfig- .ThQH2C25hxo- {
+    background: var(--lm-border) !important;
+    height: 1px !important;
+}
+
+html.MillenniumWindow_Settings .lKEFAr8Gjoc- {
+    border-radius: var(--lm-r-sm) !important;
+    transition: background-color 0.12s ease;
+}
+
+html.MillenniumWindow_Settings .lKEFAr8Gjoc-:hover {
+    background: var(--lm-hover) !important;
+}
+
+html.MillenniumWindow_Settings .qpvu2cGFiSY- .DialogCheckbox {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+html.MillenniumWindow_Settings .qpvu2cGFiSY- .DialogCheckbox .SVGIcon_DialogCheck {
+    width: 12px !important;
+    height: 12px !important;
+    margin: 0 !important;
+}
+
+html.MillenniumWindow_Settings .pmgBBAjPnoA-.DialogButton {
+    background: var(--lm-panel-soft) !important;
+    border-radius: var(--lm-r-sm) !important;
+    box-shadow: inset 0 0 0 1px var(--lm-border), var(--lm-sheen) !important;
+}
+
+html.MillenniumWindow_Settings .pmgBBAjPnoA-.DialogButton:not(:disabled):hover {
+    background: var(--lm-hover) !important;
+}
+
+html.MillenniumWindow_Settings ._6Nhp5MR9AA0-.DialogButton {
+    background: var(--lm-selected) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lm-a) 55%, transparent), var(--lm-sheen) !important;
+    color: #fff !important;
+}
+
+html.MillenniumWindow_Settings ._6Nhp5MR9AA0-.DialogButton:not(:disabled):hover {
+    background: color-mix(in srgb, var(--lm-a) 62%, transparent) !important;
 }
 
 html.MillenniumWindow_GameProperties .HAhHos-QmYs- {
