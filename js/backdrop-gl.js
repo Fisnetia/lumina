@@ -25,9 +25,18 @@
 
     const html = document.documentElement;
     if (/(^|\.)(steampowered|steamcommunity)\.com$/.test(location.hostname)) return;
+    if (/^OverlayTimeline_/.test(window.name)) {
+        html.classList.add("lm-overlay-transparent");
+        return;
+    }
+    const isOverlayWindow = /_uid[1-9]\d*$/.test(window.name);
+    if (isOverlayWindow) html.classList.add("lm-in-overlay");
+    const isOverlaySettings = html.matches(":is(.YFsXqaUeqTg-,.ueRJM1oa7hg-)");
+    if (isOverlayWindow && !html.classList.contains("friendsui-container") && !isOverlaySettings) return;
     const isMain = html.classList.contains("MillenniumWindow_MainSteamWindow");
     if (html.matches("._75X6HzwBhoc-, .HoverPopup")) return;
     const inBody = html.classList.contains("friendsui-container") || html.classList.contains("ModalDialogPopup");
+    const OVERLAY_POPUP = ".OverlayTimeline, :is(.a924d-UhvAk-,.i3MwXyLhj00-)";
     const FRAME = ".sVA9AvgOey4-";
     const CONTENT_FRAME = ".XE0-5ReyAJc-";
     const LOCAL_CONTENT = ".HlxcAb-IEBU-";
@@ -39,7 +48,7 @@
     const shouldPause = () => document.hidden || (isMain && !document.hasFocus() && !!document.querySelector(INGAME_SEL));
     // the login window is told apart by its content, which renders late
     const host = () => isMain ? document.querySelector(FRAME)
-        : document.querySelector(LOGIN) || (inBody ? document.body : null);
+        : document.querySelector(LOGIN) || (inBody && (isOverlaySettings || !document.querySelector(OVERLAY_POPUP)) ? document.body : null);
     const SCALE = 0.25, FPS = 30, REACH = 0.92;
 
     const VERT = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
@@ -953,7 +962,10 @@ void main() {
 
     const mount = () => {
         const parent = host();
-        if (!parent || failed) return false;
+        if (!parent || failed) {
+            if (!parent && canvas) unmount();
+            return false;
+        }
         if (!canvas && !build()) return false;
         if (canvas.parentElement !== parent) parent.prepend(canvas);
         watchPanes();
