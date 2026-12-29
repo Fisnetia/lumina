@@ -37,6 +37,10 @@
     animation-name: lm-item-in-up;
 }
 
+:is(html.MillenniumWindow_MainSteamWindow, html.friendsui-container) :is(.JFSzUCtMXFw-,.tWKaLgB0owM-).ready.lm-submenu :is(._76JQCA2LSJ0-,.O19fZ13-A5w-) {
+    animation: none;
+}
+
 /* Morphing nav menu (js/morph-nav.js) on first open. */
 .lm-morph.open {
     animation: lm-menu-fade 240ms ease-out backwards;

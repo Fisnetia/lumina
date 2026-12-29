@@ -9,7 +9,7 @@
 html.friendsui-container body::before,
 html.MillenniumWindow_Settings body::before,
 html:is(.YFsXqaUeqTg-,.ueRJM1oa7hg-) body::before,
-html.ModalDialogPopup:not(.lm-overlay-transparent):not(:has(.OverlayTimeline, :is(.a924d-UhvAk-,.i3MwXyLhj00-))) body::before,
+html.ModalDialogPopup:not(.lm-in-overlay):not(.lm-overlay-transparent) body::before,
 :is(.lm-unmapped-Login,.nDeyaiwwOlE-)::before {
     background-image:
         linear-gradient(
