@@ -766,7 +766,9 @@ html.MillenniumWindow_MainSteamWindow .j-9OlMX1FS8-:has(
     ._6EcAt68TpgY-,
     .M7uVqMs0JHM-,
     .usWbR5RpYUc-,
-    .Gh-km6u37dw-
+    .Gh-km6u37dw-,
+    .RY34pSt4Lzg-,
+    .saimp1leTRY-
 ) {
     transition: none !important;
 }
@@ -802,20 +804,36 @@ html.MillenniumWindow_MainSteamWindow .usWbR5RpYUc- {
 .Gh-km6u37dw-,
 .RY34pSt4Lzg-,
 .saimp1leTRY- {
+    position: relative !important;
+    isolation: isolate;
     border-radius: var(--lm-r) !important;
     overflow: hidden !important;
     border: 1px solid var(--lm-border-strong) !important;
     box-shadow: var(--lm-shadow), var(--lm-sheen) !important;
 }
 
-.Gh-km6u37dw- {
+.Gh-km6u37dw-,
+.RY34pSt4Lzg- {
     background-color: color-mix(in srgb, var(--lm-t) min(calc(var(--lm-alpha, 38%) + 32%), 96%), transparent) !important;
     backdrop-filter: blur(20px) saturate(1.35);
     animation: lm-overlay-in 0.16s ease-out both;
 }
 
-.Gh-km6u37dw- .LF4RkzAfJk8- {
-    border-radius: inherit;
+.Gh-km6u37dw- .LF4RkzAfJk8-,
+.RY34pSt4Lzg- > div:first-child {
+    border-radius: inherit !important;
+    overflow: hidden !important;
+}
+
+.RY34pSt4Lzg- > div:first-child {
+    background: transparent !important;
+}
+
+.Pa0MeX2X3wg- .uQRU3SHKt7A-,
+.F2-xTj7wG-g- .vNJSR5iMfnE- {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-top: 1px solid var(--lm-border);
+    color: var(--lm-text-dim) !important;
 }
 
 .Gh-km6u37dw- .WQSNLMBAcS4- {
