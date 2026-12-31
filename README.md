@@ -10,6 +10,8 @@ A theme for the Steam desktop client, built on [Millennium](https://steambrew.ap
 
 Install Lumina from the Millennium theme library, then select it under Themes in Millennium's settings. Updates arrive through Millennium.
 
+For Windows users who want to install or update Millennium, Lumina, and the optional plugin in one step, use the [one-click installer](https://github.com/Fisnetia/Lumina-Steam-Theme/releases/latest).
+
 ## Plugin
 
 The optional **Lumina Extended** plugin adds:

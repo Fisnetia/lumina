@@ -10,6 +10,8 @@
 
 在 Millennium 主题库中安装 Lumina，然后在 Millennium 设置的“主题”中选择它。之后的更新由 Millennium 推送。
 
+Windows 用户也可以直接前往[一键安装脚本](https://github.com/Fisnetia/Lumina-Steam-Theme/releases/latest)，一步完成 Millennium、Lumina 主题与配套插件的安装或更新。
+
 ## 插件
 
 可选插件 **Lumina Extended** 提供以下功能：
