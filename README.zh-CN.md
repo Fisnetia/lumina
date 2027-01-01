@@ -23,6 +23,30 @@ Windows 用户也可以直接前往[一键安装脚本](https://github.com/Fisne
 
 插件仅在有更新时独立发版：从[最新插件 Release](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0) 下载 `lumina-extended-*.zip`，解压到 `Steam\millennium\plugins`，再在 Millennium 设置的“插件”中启用。
 
+## 常见问题
+
+**主题效果这么多，会影响游戏帧数吗？**
+
+几乎没有影响。动画和壁纸确实用到了 WebGL，但进游戏切离 Steam（或把 Steam 最小化）后，动态效果会自动暂停，不会在后台占显卡资源。
+
+**为什么商店、社区这些网页还是 Steam 原版样子？**
+
+现阶段主要在完善 Steam 客户端本体（游戏库、好友、设置等），商店和社区页的适配后面会逐步补上。如果装了可选插件 [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0)，壁纸模式下商店和社区页现在已经能同步显示壁纸。
+
+**为什么每次选 Wallpaper Engine 壁纸都要重新选文件夹？**
+
+纯主题没有直接读写本地硬盘的权限，没法记住目录，只能每次通过文件选择框临时读取（弹窗里的“上传”是浏览器自带文案，文件不会上传到网上）。装上可选插件 [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0) 后就能直接读取壁纸库，不用再反复选目录。
+
+**用起来有点卡、帧数很低怎么办？**
+
+- 如果用的是 Wallpaper Engine 壁纸，可以换一个开销小点的，或者在“背景”设置里调低壁纸帧率。
+- 在“界面”设置里把*液态玻璃*换成*亚克力*，显卡开销会更低。
+- 检查 Steam 设置里是否开启了“启用网页视图 GPU 加速渲染”。
+
+**菜单和弹窗没有动画？**
+
+主题会跟随系统的动态效果开关。在 Windows **设置 → 辅助功能 → 视觉效果**（Win10 在 **轻松使用 → 显示**）里打开**动画效果**，并确认主题的“动效”设置没有选为*关闭*即可。
+
 ---
 
 与 Valve、Steam、Wallpaper Engine 无关联。默认壁纸为第三方插画 by [蝶天希](https://www.pixiv.net/users/13526406)。Scene 由 [webwallgl](https://github.com/oneincase/webwallgl)（MIT）渲染。
