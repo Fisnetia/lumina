@@ -21,7 +21,7 @@ Windows 用户也可以直接前往[一键安装脚本](https://github.com/Fisne
 - **Windows 桌面亚克力**：启用系统 DWM 模糊 / 亚克力（无需再安装 dwmx 插件），*强模糊*模式下底色跟随主题的玻璃着色。
 - **状态与恢复**：在壁纸设置卡显示插件版本与壁纸库状态，文件服务异常停止时支持自动恢复与重试。
 
-插件仅在有更新时独立发版：从[最新插件 Release](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0) 下载 `lumina-extended-*.zip`，解压到 `Steam\millennium\plugins`，再在 Millennium 设置的“插件”中启用。
+插件仅在有更新时独立发版：从[最新插件 Release](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.1) 下载 `lumina-extended-*.zip`，解压到 `Steam\millennium\plugins`，再在 Millennium 设置的“插件”中启用。
 
 ## 常见问题
 
@@ -31,11 +31,11 @@ Windows 用户也可以直接前往[一键安装脚本](https://github.com/Fisne
 
 **为什么商店、社区这些网页还是 Steam 原版样子？**
 
-现阶段主要在完善 Steam 客户端本体（游戏库、好友、设置等），商店和社区页的适配后面会逐步补上。如果装了可选插件 [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0)，壁纸模式下商店和社区页现在已经能同步显示壁纸。
+现阶段主要在完善 Steam 客户端本体（游戏库、好友、设置等），商店和社区页的适配后面会逐步补上。如果装了可选插件 [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.1)，壁纸模式下商店和社区页现在已经能同步显示壁纸。
 
 **为什么每次选 Wallpaper Engine 壁纸都要重新选文件夹？**
 
-纯主题没有直接读写本地硬盘的权限，没法记住目录，只能每次通过文件选择框临时读取（弹窗里的“上传”是浏览器自带文案，文件不会上传到网上）。装上可选插件 [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0) 后就能直接读取壁纸库，不用再反复选目录。
+纯主题没有直接读写本地硬盘的权限，没法记住目录，只能每次通过文件选择框临时读取（弹窗里的“上传”是浏览器自带文案，文件不会上传到网上）。装上可选插件 [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.1) 后就能直接读取壁纸库，不用再反复选目录。
 
 **用起来有点卡、帧数很低怎么办？**
 

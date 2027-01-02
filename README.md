@@ -21,7 +21,7 @@ The optional **Lumina Extended** plugin adds:
 - **Windows desktop acrylic**: enables DWM desktop blur/acrylic (no separate dwmx plugin needed); in *Strong* mode the tint follows your Glass tint color.
 - **Status & recovery**: shows the plugin version and library status on the Wallpaper card, with automatic recovery and a retry button if the local file server stops.
 
-The plugin is released independently when updated—download the latest `lumina-extended-*.zip` from the [latest plugin release](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0), extract it into `Steam\millennium\plugins`, and enable it under Plugins in Millennium's settings.
+The plugin is released independently when updated—download the latest `lumina-extended-*.zip` from the [latest plugin release](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.1), extract it into `Steam\millennium\plugins`, and enable it under Plugins in Millennium's settings.
 
 ## FAQ
 
@@ -31,11 +31,11 @@ No worries. It does use WebGL for animations and wallpapers, but as soon as you'
 
 **Why do Store and Community pages still look like default Steam?**
 
-I'm focusing on polishing the Steam client itself (Library, Friends, Settings, etc.) first, and web pages like Store and Community will come later. If you install the optional [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0) plugin, Store and Community can already sync with your wallpaper.
+I'm focusing on polishing the Steam client itself (Library, Friends, Settings, etc.) first, and web pages like Store and Community will come later. If you install the optional [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.1) plugin, Store and Community can already sync with your wallpaper.
 
 **Why do I have to pick the Wallpaper Engine folder every time?**
 
-On its own, a theme can't directly read or remember local folders, so it has to ask through the folder picker each time (the "upload" label is just a browser prompt—nothing is uploaded). With the optional [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.0) plugin installed, it reads your Wallpaper Engine library directly with no repeated prompts.
+On its own, a theme can't directly read or remember local folders, so it has to ask through the folder picker each time (the "upload" label is just a browser prompt—nothing is uploaded). With the optional [Lumina Extended](https://github.com/Fisnetia/lumina/releases/tag/plugin-v1.3.1) plugin installed, it reads your Wallpaper Engine library directly with no repeated prompts.
 
 **The theme feels laggy or runs at low FPS**
 
